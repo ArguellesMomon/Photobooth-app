@@ -25,14 +25,15 @@ const FRAME_CONFIG = {
     sprocketColor: '#faf3e3',
   },
   polaroid: {
-    border: 0,
+    border: 15,
     background: '#faf3e3',
     bottomBarRatio: 0.18,
     captionColor: '#2b1b12',
   },
   black: {
-    border: 20,
+    border: 15,
     background: '#000000',
+    bottomBarRatio: 0.18,
     captionColor: '#ffffff',
   },
   momento: {
@@ -46,6 +47,8 @@ const FRAME_CONFIG = {
   },
   color: {
     border: 20,
+    bottomBarRatio: 0.14,
+
     // background comes from customColor at render time, not here
     captionColor: '#ffffff',
   },

@@ -4,19 +4,38 @@
  * feel. Categorized into packs per the plan (cute, meme, seasonal).
  */
 export const STICKER_PACKS = [
+
   {
     id: 'cute',
     label: 'Cute',
-    stickers: ['🥰', '💖', '🌸', '✨', '🎀', '🧸', '🍓', '☁️'],
+    stickers: [
+      '🥰', '💖', '🎀', '🧸', '🌸', '🍓', '🐰', '🩷',
+    ],
   },
+
   {
-    id: 'meme',
-    label: 'Meme',
-    stickers: ['😭', '💀', '🔥', '😳', '👀', '🤡', '💯', '🗿'],
+    id: 'love',
+    label: 'Love',
+    stickers: [
+      '❤️', '💕', '💘', '💝', '💋', '🌹', '🫶', '😘',
+    ],
   },
+
   {
-    id: 'seasonal',
-    label: 'Seasonal',
-    stickers: ['🎄', '🎃', '🌻', '❄️', '🎆', '🌈', '☀️', '🍁'],
+    id: 'funny',
+    label: 'Funny',
+    stickers: [
+      '😂', '😭', '💀', '🤡', '🗿', '😳', '👀', '🔥',
+    ],
   },
+
+
+  {
+    id: 'food',
+    label: 'Food',
+    stickers: [
+      '🍓', '🍒', '🍕', '🍔', '🍟', '🧋', '🍩', '🍦',
+    ],
+  },
+
 ];
