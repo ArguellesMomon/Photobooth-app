@@ -30,6 +30,11 @@
   background: var(--color-surface-alt);
 }
 
+.control-button[aria-label="Toggle flash"].active {
+  color: var(--color-amber-deep);
+  background: var(--color-amber);
+}
+
 .control-button:active {
   transform: scale(0.94);
 }

@@ -1,0 +1,23 @@
+.screen-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  opacity: 0;
+  /* Fast ramp-up so the light hits the subject's face before the frame
+     is grabbed; the slower fade-out plays after the shot is taken. */
+  transition: opacity 0.15s ease-out;
+}
+
+.screen-flash-active {
+  opacity: 1;
+  transition: opacity 0.12s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-flash {
+    transition: none;
+  }
+}
