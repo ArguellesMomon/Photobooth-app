@@ -1,0 +1,43 @@
+.batch-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
+  font-size: 0.85rem;
+}
+
+.batch-actions-count {
+  color: var(--color-espresso);
+  font-weight: 600;
+}
+
+.batch-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.batch-actions-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  background: var(--color-surface-alt);
+}
+
+.batch-actions-buttons button.danger {
+  color: var(--color-surface);
+  background: var(--color-accent-danger);
+}
+
+.batch-actions-buttons .batch-cancel {
+  padding: 6px;
+  background: none;
+  color: var(--color-espresso-soft);
+}

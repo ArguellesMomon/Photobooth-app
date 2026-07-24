@@ -1,0 +1,62 @@
+.editor-toolbar {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-sheet);
+  margin-top: var(--space-sm);
+  padding: 0 0 var(--space-md);
+}
+
+.editor-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-xs);
+}
+
+.editor-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-espresso-soft);
+  border-radius: var(--radius-pill);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.editor-tabs button.active {
+  color: var(--color-surface);
+  background: var(--color-rust);
+}
+
+.editor-panel {
+  min-height: 100px;
+}
+
+.editor-save-error {
+  color: var(--color-accent-danger);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 0 var(--space-md);
+}
+
+.editor-done-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin: var(--space-sm) auto 0;
+  padding: var(--space-sm) var(--space-xl);
+  background: var(--color-rust);
+  color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sticker);
+  transition: transform 0.15s ease;
+}
+
+.editor-done-button:active {
+  transform: scale(0.96);
+}

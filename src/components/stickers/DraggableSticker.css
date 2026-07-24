@@ -1,0 +1,41 @@
+.draggable-sticker {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+
+.draggable-sticker.selected {
+  outline: 2px dashed var(--color-amber);
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.sticker-remove {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-accent-danger);
+  color: white;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticker-resize-handle {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  border: 2px solid var(--color-surface);
+  cursor: nwse-resize;
+}

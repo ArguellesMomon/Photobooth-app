@@ -1,0 +1,13 @@
+{
+  "name": "Photobooth",
+  "short_name": "Photobooth",
+  "description": "A portable, phone-first photobooth — snap, sticker, and save, all on your device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2e4c9",
+  "theme_color": "#b5501f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

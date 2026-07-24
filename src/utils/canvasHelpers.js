@@ -1,0 +1,142 @@
+import { getFilterById } from './filterDefinitions';
+
+/** Output pixel dimensions for a single photo cell, per ratio. */
+export const RATIOS = {
+  classic: { id: 'classic', label: 'Classic Strip', width: 600, height: 450 },
+  square: { id: 'square', label: 'Square', width: 900, height: 900 },
+  portrait: { id: 'portrait', label: 'Portrait', width: 900, height: 1125 },
+};
+
+/**
+ * Which ratios make sense depends on the capture mode — a "strip" is
+ * always the tall Classic Strip shape; a single photo is square or
+ * portrait, never a multi-shot strip shape.
+ */
+export const RATIOS_BY_MODE = {
+  single: ['square', 'portrait'],
+  strip: ['classic'],
+};
+
+/**
+ * Crops `source` to "cover" a target box (like CSS object-fit: cover)
+ * and draws it onto ctx, optionally mirrored horizontally.
+ */
+function drawCover(ctx, source, sourceWidth, sourceHeight, targetWidth, targetHeight, mirror) {
+  const sourceRatio = sourceWidth / sourceHeight;
+  const targetRatio = targetWidth / targetHeight;
+
+  let sx, sy, sw, sh;
+  if (sourceRatio > targetRatio) {
+    sh = sourceHeight;
+    sw = sourceHeight * targetRatio;
+    sx = (sourceWidth - sw) / 2;
+    sy = 0;
+  } else {
+    sw = sourceWidth;
+    sh = sourceWidth / targetRatio;
+    sx = 0;
+    sy = (sourceHeight - sh) / 2;
+  }
+
+  if (mirror) {
+    ctx.translate(targetWidth, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(source, sx, sy, sw, sh, 0, 0, targetWidth, targetHeight);
+  if (mirror) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+}
+
+/** Captures a single raw (unfiltered) frame from a live <video> element. */
+export function captureVideoFrame(videoEl, ratioId, isMirrored) {
+  const ratio = RATIOS[ratioId] || RATIOS.classic;
+  const canvas = document.createElement('canvas');
+  canvas.width = ratio.width;
+  canvas.height = ratio.height;
+  const ctx = canvas.getContext('2d');
+  drawCover(ctx, videoEl, videoEl.videoWidth, videoEl.videoHeight, ratio.width, ratio.height, isMirrored);
+  return canvas;
+}
+
+/** Converts an uploaded <img> into a raw canvas matching the chosen ratio (upload fallback path). */
+export function imageToCanvas(imgEl, ratioId) {
+  const ratio = RATIOS[ratioId] || RATIOS.classic;
+  const canvas = document.createElement('canvas');
+  canvas.width = ratio.width;
+  canvas.height = ratio.height;
+  const ctx = canvas.getContext('2d');
+  drawCover(ctx, imgEl, imgEl.naturalWidth, imgEl.naturalHeight, ratio.width, ratio.height, false);
+  return canvas;
+}
+
+/** Combines an array of raw shot canvases into one tall strip (Classic Strip layout). */
+export function composeStrip(shotCanvases) {
+  const PADDING = 24;
+  const GAP = 16;
+  const cellWidth = shotCanvases[0].width;
+  const cellHeight = shotCanvases[0].height;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = cellWidth + PADDING * 2;
+  canvas.height = cellHeight * shotCanvases.length + GAP * (shotCanvases.length - 1) + PADDING * 2;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#faf3e3';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  shotCanvases.forEach((shotCanvas, index) => {
+    const y = PADDING + index * (cellHeight + GAP);
+    ctx.drawImage(shotCanvas, PADDING, y);
+  });
+
+  return canvas;
+}
+
+/** Picks the right composition depending on capture mode. */
+export function composeRawShots(shots, captureMode) {
+  return captureMode === 'strip' ? composeStrip(shots) : shots[0];
+}
+
+/** Bakes the chosen filter (and film grain, if applicable) permanently into a NEW canvas. */
+export function bakeFilter(sourceCanvas, filterId) {
+  const filter = getFilterById(filterId);
+  const canvas = document.createElement('canvas');
+  canvas.width = sourceCanvas.width;
+  canvas.height = sourceCanvas.height;
+  const ctx = canvas.getContext('2d');
+  ctx.filter = filter.css === 'none' ? 'none' : filter.css;
+  ctx.drawImage(sourceCanvas, 0, 0);
+  if (filter.hasGrainOverlay) {
+    ctx.filter = 'none';
+    addFilmGrain(ctx, canvas.width, canvas.height);
+  }
+  return canvas;
+}
+
+/** Adds a light film-grain texture. Runs once at bake time, not per frame, so it stays cheap. */
+function addFilmGrain(ctx, width, height) {
+  const grainCount = Math.floor((width * height) / 400);
+  for (let i = 0; i < grainCount; i++) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const shade = Math.random() > 0.5 ? 255 : 0;
+    ctx.fillStyle = `rgba(${shade}, ${shade}, ${shade}, 0.06)`;
+    ctx.fillRect(x, y, 1.5, 1.5);
+  }
+}
+
+/** Draws placed stickers (percentage-positioned) directly onto a canvas. */
+export function drawStickersOnCanvas(canvas, stickers) {
+  const ctx = canvas.getContext('2d');
+  stickers.forEach((sticker) => {
+    const fontSize = sticker.scale * canvas.width * 0.08;
+    ctx.font = `${fontSize}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const x = (sticker.x / 100) * canvas.width;
+    const y = (sticker.y / 100) * canvas.height;
+    ctx.fillText(sticker.emoji, x, y);
+  });
+  return canvas;
+}

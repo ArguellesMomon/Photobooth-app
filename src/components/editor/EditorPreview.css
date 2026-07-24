@@ -1,0 +1,30 @@
+.editor-preview-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-md);
+  background: var(--color-espresso-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+  overflow: hidden;
+  /* faint radial vignette behind the print — echoes a darkroom feel
+     without competing with the photo itself */
+  background-image: radial-gradient(circle at 50% 40%, rgba(217, 150, 60, 0.12) 0%, transparent 65%);
+}
+
+.editor-preview-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.editor-preview-sticker-layer {
+  position: absolute;
+}

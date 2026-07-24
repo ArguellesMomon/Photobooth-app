@@ -1,0 +1,15 @@
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start; /* rows size to their content instead of stretching to fill flex:1 height */
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  overflow-y: auto;
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

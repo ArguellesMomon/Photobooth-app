@@ -1,0 +1,87 @@
+.frame-picker {
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.frame-options {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.frame-options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-md) 4px 4px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  color: var(--color-espresso-soft);
+  background: var(--color-surface-alt);
+}
+
+.frame-options button.active {
+  background: var(--color-amber);
+  color: var(--color-espresso);
+  font-weight: 700;
+}
+
+.frame-swatch {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.frame-swatch-none {
+  border: 2px dashed var(--color-espresso-soft);
+}
+
+.frame-swatch-film {
+  background: var(--color-espresso-surface);
+  box-shadow: inset 0 0 0 3px var(--color-surface);
+}
+
+.frame-swatch-polaroid {
+  background: var(--color-surface);
+  box-shadow: inset 0 -7px 0 0 var(--color-surface-alt), inset 0 0 0 1px var(--color-espresso-soft);
+}
+
+.frame-swatch-color {
+  background: var(--color-surface);
+  border: 3px solid var(--color-rust); /* overridden inline to match the live custom color */
+}
+
+.frame-custom-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.frame-custom-row label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8rem;
+  color: var(--color-espresso-soft);
+}
+
+.frame-custom-row input[type="text"] {
+  flex: 1;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-surface-alt);
+  background: var(--color-surface);
+}
+
+.frame-custom-row input[type="color"] {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0;
+}

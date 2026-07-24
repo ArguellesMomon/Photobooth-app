@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import './PhotoResultViewer.css';
+
+/**
+ * PhotoResultViewer
+ * Shown right after a photo/strip is captured and saved — displays
+ * the actual finished image large, not just a "saved!" confirmation,
+ * with options to download, share, edit it again, retake it, or move
+ * on to the gallery.
+ */
+function PhotoResultViewer({ blob, captureMode, onEditAgain, onRetake, onViewGallery }) {
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const canShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+
+  useEffect(() => {
+    const url = URL.createObjectURL(blob);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [blob]);
+
+  const handleDownload = () => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `photobooth-${Date.now()}.jpg`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShare = async () => {
+    try {
+      const file = new File([blob], `photobooth-${Date.now()}.jpg`, { type: 'image/jpeg' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'My Photobooth Strip' });
+      }
+    } catch {
+      // User cancelled the share sheet — nothing to do
+    }
+  };
+
+  return (
+    <div className="photo-result-viewer">
+      <div className="photo-result-frame film-edge">
+        {previewUrl && (
+          <img
+            src={previewUrl}
+            alt={`Your finished ${captureMode === 'strip' ? 'photo strip' : 'photo'}`}
+          />
+        )}
+      </div>
+
+      <div className="photo-result-actions">
+        <button className="photo-result-button primary" onClick={handleDownload}>
+          ⬇ Download
+        </button>
+        {canShare && (
+          <button className="photo-result-button" onClick={handleShare}>
+            ↗ Share
+          </button>
+        )}
+      </div>
+
+      <div className="photo-result-nav">
+        <button onClick={onEditAgain}>Edit Again</button>
+        <button onClick={onRetake}>Retake</button>
+        <button onClick={onViewGallery}>View Gallery</button>
+      </div>
+    </div>
+  );
+}
+
+export default PhotoResultViewer;

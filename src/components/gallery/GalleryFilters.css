@@ -1,0 +1,25 @@
+.gallery-filters {
+  display: flex;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  background: var(--color-surface-alt);
+  color: var(--color-espresso-soft);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chip.active {
+  background: var(--color-amber);
+  color: var(--color-espresso);
+  font-weight: 700;
+}

@@ -1,0 +1,127 @@
+.hub-screen {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Decorative photo strips peeking in from the edges — pure backdrop,
+   never interactive */
+.hub-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hub-strip {
+  position: absolute;
+  width: 132px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sticker);
+}
+
+.hub-strip img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* A little piece of "tape" at the top of each strip, like it's pinned up */
+.hub-strip::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 46px;
+  height: 20px;
+  background: rgba(250, 243, 227, 0.75);
+  border: 1px solid rgba(43, 27, 18, 0.15);
+}
+
+.hub-strip-left {
+  left: -34px;
+  bottom: 6%;
+  transform: rotate(-11deg);
+}
+
+.hub-strip-right {
+  right: -30px;
+  top: 4%;
+  transform: rotate(9deg);
+}
+
+.hub-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  background: rgba(250, 243, 227, 0.88);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(2px);
+}
+
+.hub-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-espresso-soft);
+}
+
+.hub-title {
+  font-size: 2rem;
+  color: var(--color-espresso);
+  margin-top: -4px;
+}
+
+.hub-tagline {
+  color: var(--color-espresso-soft);
+  margin-bottom: var(--space-sm);
+}
+
+.hub-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 260px;
+}
+
+.hub-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-rust);
+  color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+  transition: transform 0.15s ease;
+}
+
+.hub-option:last-child {
+  background: var(--color-surface);
+  color: var(--color-espresso);
+  border: 2px solid var(--color-rust);
+}
+
+.hub-option:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 380px) {
+  .hub-strip {
+    width: 104px;
+  }
+}

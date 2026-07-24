@@ -1,0 +1,57 @@
+.photo-result-viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 0;
+}
+
+.photo-result-frame {
+  flex: 1;
+  background: var(--color-espresso-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.photo-result-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.photo-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.photo-result-button {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  background: var(--color-surface-alt);
+  color: var(--color-espresso);
+}
+
+.photo-result-button.primary {
+  background: var(--color-rust);
+  color: var(--color-surface);
+}
+
+.photo-result-nav {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-sm);
+}
+
+.photo-result-nav button {
+  color: var(--color-espresso-soft);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}

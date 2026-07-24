@@ -1,0 +1,47 @@
+import { RATIOS } from '../../utils/canvasHelpers';
+import './RatioSelector.css';
+
+// Real aspect ratios for the simple shapes; Classic Strip gets its own
+// stacked-rectangles preview instead, since it's a multi-shot strip,
+// not a single box.
+const ASPECT_BY_ID = {
+  square: '1 / 1',
+  portrait: '4 / 5',
+};
+
+/**
+ * RatioSelector
+ * Lets the user pick the output shape for their photo, shown as an
+ * actual scaled preview of that shape rather than just a text label.
+ * Only shows the ratios passed in `availableRatioIds`.
+ */
+function RatioSelector({ activeRatio, onSelectRatio, availableRatioIds }) {
+  const ratios = availableRatioIds.map((id) => RATIOS[id]);
+
+  return (
+    <div className="ratio-selector" role="tablist" aria-label="Photo ratio">
+      {ratios.map((ratio) => (
+        <button
+          key={ratio.id}
+          role="tab"
+          aria-selected={activeRatio === ratio.id}
+          className={`ratio-card ${activeRatio === ratio.id ? 'active' : ''}`}
+          onClick={() => onSelectRatio(ratio.id)}
+        >
+          <span className="ratio-preview">
+            {ratio.id === 'classic' ? (
+              <span className="ratio-preview-strip">
+                <span /><span /><span />
+              </span>
+            ) : (
+              <span className="ratio-preview-box" style={{ aspectRatio: ASPECT_BY_ID[ratio.id] }} />
+            )}
+          </span>
+          <span className="ratio-card-label">{ratio.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default RatioSelector;

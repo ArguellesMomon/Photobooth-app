@@ -1,0 +1,65 @@
+/* ============================================
+   DESIGN TOKENS — Photobooth App Theme
+   "Vintage photobooth film": warm espresso, rust,
+   and amber on aged cream — pulled from the app's
+   camera logo (sunburst backdrop, film strip, brass
+   camera body). Clean and uncluttered rather than
+   busy — the palette carries the retro feel, not
+   heavy texture.
+   ============================================ */
+
+:root {
+  /* Core palette */
+  --color-espresso: #2b1b12;       /* primary text/ink — deep camera-body brown, not pure black */
+  --color-espresso-soft: #6b4e3d;  /* secondary text */
+  --color-rust: #b5501f;           /* primary accent — shutter button, primary actions */
+  --color-rust-deep: #8c3d18;      /* pressed/hover state for rust */
+  --color-amber: #d9963c;          /* secondary accent — active states, focus rings */
+  --color-amber-deep: #b9782a;
+
+  /* Surfaces */
+  --color-cream: #f2e4c9;         /* main app background — aged parchment */
+  --color-surface: #faf3e3;       /* card/sheet background — slightly lighter than main bg */
+  --color-surface-alt: #e8d3a8;   /* secondary surface — deeper parchment, for chips/tabs */
+  --color-espresso-surface: #3a2618; /* dark surface (camera viewfinder frame, film border) */
+
+  --color-accent-danger: #9c3b2e; /* muted brick red — delete/destructive actions */
+
+  /* Sunburst gradient — the dramatic "hero" background reserved for the
+     landing screen only, echoing the logo's radiating backdrop */
+  --gradient-sunburst: radial-gradient(
+    circle at 50% 40%,
+    #f6e8cd 0%,
+    #eec27a 35%,
+    #c97a3a 70%,
+    #8c4a24 100%
+  );
+
+  /* Typography */
+  --font-display: 'Abril Fatface', Georgia, serif;   /* bold vintage serif — headlines, logo wordmark */
+  --font-body: 'Josefin Sans', system-ui, sans-serif; /* clean geometric sans — body text, retains a 70s character */
+  --font-mono: 'Courier Prime', 'Courier New', monospace; /* typewriter accent — timestamps, shot counters */
+
+  /* Spacing scale (4px base unit) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Radius — softer, less "sticker-round" than before; photobooth prints
+     have gently rounded corners, not full pill shapes everywhere */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows — warm, sepia-tinted rather than cool/neutral */
+  --shadow-sticker: 0 4px 14px rgba(43, 27, 18, 0.22);
+  --shadow-sheet: 0 -4px 24px rgba(43, 27, 18, 0.2);
+
+  /* Layout */
+  --max-content-width: 480px;
+  --bottom-sheet-height: 220px;
+  --bottom-nav-height: 64px;
+}

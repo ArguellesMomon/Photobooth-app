@@ -1,0 +1,58 @@
+/* ============================================
+   APP SHELL LAYOUT
+   Clean aged-parchment background — the loud sunburst
+   gradient is reserved for the landing screen only, so
+   the main app reads as calm and professional rather
+   than busy.
+   ============================================ */
+
+.app-shell {
+  height: 100vh; /* fallback for older browsers */
+  height: 100dvh; /* accounts for mobile browser toolbars (Vercel/mobile Safari address bar) */
+  background: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-stage {
+  width: 100%;
+  max-width: var(--max-content-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-header {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--color-espresso);
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-md);
+  min-height: 0;
+}
+
+/* Desktop: give the stage breathing room instead of
+   stretching a phone layout across the screen */
+@media (min-width: 900px) {
+  .app-stage {
+    max-width: 720px;
+    margin-top: var(--space-xl);
+    height: calc(100dvh - var(--space-xl) * 2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+}

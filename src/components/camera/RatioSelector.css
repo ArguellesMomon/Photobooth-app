@@ -1,0 +1,66 @@
+.ratio-selector {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.ratio-card {
+  flex: 1;
+  max-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.ratio-card.active {
+  background: var(--color-surface);
+  border-color: var(--color-rust);
+}
+
+.ratio-card:active {
+  transform: scale(0.97);
+}
+
+.ratio-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+}
+
+.ratio-preview-box {
+  width: 64px;
+  background: var(--color-espresso-surface);
+  border-radius: 4px;
+}
+
+.ratio-preview-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ratio-preview-strip span {
+  width: 42px;
+  height: 22px;
+  background: var(--color-espresso-surface);
+  border-radius: 3px;
+}
+
+.ratio-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-espresso-soft);
+  text-align: center;
+}
+
+.ratio-card.active .ratio-card-label {
+  color: var(--color-espresso);
+  font-weight: 700;
+}

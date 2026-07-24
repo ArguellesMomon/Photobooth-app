@@ -1,0 +1,60 @@
+.capture-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.capture-flash-white {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: flash-fade 0.4s ease-out forwards;
+}
+
+.capture-flash-shutter-top,
+.capture-flash-shutter-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--color-espresso-surface);
+}
+
+.capture-flash-shutter-top {
+  top: 0;
+  animation: shutter-top 0.4s ease-in-out forwards;
+}
+
+.capture-flash-shutter-bottom {
+  bottom: 0;
+  animation: shutter-bottom 0.4s ease-in-out forwards;
+}
+
+@keyframes flash-fade {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes shutter-top {
+  0% { transform: translateY(-100%); }
+  35% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes shutter-bottom {
+  0% { transform: translateY(100%); }
+  35% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-flash-white,
+  .capture-flash-shutter-top,
+  .capture-flash-shutter-bottom {
+    animation: none;
+    opacity: 0;
+  }
+}
