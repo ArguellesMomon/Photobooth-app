@@ -2,12 +2,11 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { captureVideoFrame } from '../utils/canvasHelpers';
 
 const DEFAULT_STRIP_SHOT_COUNT = 3;
-const FLASH_DURATION_MS = 400; // shutter-blade click, plays on every capture
-const SCREEN_FLASH_LEAD_MS = 180; // front camera: white overlay ramps up before the frame is grabbed
-const SCREEN_FLASH_HOLD_MS = 150; // front camera: white overlay stays lit briefly after capture, then fades
-const TORCH_LEAD_MS = 200; // back camera: give the physical LED a moment to fully light up
-const TORCH_HOLD_MS = 150; // back camera: keep torch on briefly after capture, like a real flash pulse
-
+const FLASH_DURATION_MS = 500; // shutter-blade click, plays on every capture
+const SCREEN_FLASH_LEAD_MS = 250; // front camera: white overlay ramps up before the frame is grabbed
+const SCREEN_FLASH_HOLD_MS = 350; // front camera: white overlay stays lit after capture, then fades
+const TORCH_LEAD_MS = 300; // back camera: give the physical LED a moment to fully light up
+const TORCH_HOLD_MS = 400; // back camera: keep torch on after capture, like a real flash pulse
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
