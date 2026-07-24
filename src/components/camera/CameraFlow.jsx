@@ -13,6 +13,7 @@ import CameraControls from './CameraControls';
 import ShutterButton from './ShutterButton';
 import TimerCountdown from './TimerCountdown';
 import CaptureFlash from './CaptureFlash';
+import ScreenFlash from './ScreenFlash';
 import StripReview from './StripReview';
 import CameraErrorBoundary from './CameraErrorBoundary';
 import PhotoEditor from '../editor/PhotoEditor';
@@ -28,7 +29,16 @@ import './CameraFlow.css';
  */
 function CameraFlow({ onBackToHub, onViewGallery }) {
   const [step, setStep] = useState('options1'); // 'options1' | 'options2' | 'options3' | 'live'
-  const { stream, error, isLoading, requestCamera, toggleFacingMode } = useCamera();
+  const {
+    stream,
+    error,
+    isLoading,
+    facingMode,
+    isTorchSupported,
+    requestCamera,
+    toggleFacingMode,
+    setTorch,
+  } = useCamera();
   const { addStrip, discardStrip } = useGallery();
 
   const [uploadedFile, setUploadedFile] = useState(null);
@@ -37,10 +47,22 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
   const [captureMode, setCaptureMode] = useState('single');
   const [ratio, setRatio] = useState('square');
   const [composedRaw, setComposedRaw] = useState(null);
+  const [isFlashOn, setIsFlashOn] = useState(false);
 
   const videoRef = useRef(null);
   const stripShotCount = RATIOS[ratio]?.shotCount || 3;
-  const captureFlow = useCaptureFlow({ videoRef, captureMode, ratio, isMirrored, timerDuration, stripShotCount });
+  const captureFlow = useCaptureFlow({
+    videoRef,
+    captureMode,
+    ratio,
+    isMirrored,
+    timerDuration,
+    stripShotCount,
+    facingMode,
+    isFlashOn,
+    isTorchSupported,
+    setTorch,
+  });
 
   const handleUploadFallback = (file) => setUploadedFile(file);
 
@@ -169,6 +191,7 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
           <>
             <div className="camera-flow-preview">
               <CameraView stream={stream} isMirrored={isMirrored} videoRef={videoRef} />
+              <ScreenFlash active={captureFlow.screenFlashActive} />
               <CaptureFlash active={captureFlow.justCaptured} />
               <TimerCountdown value={captureFlow.countdownValue} />
               {captureMode === 'strip' && (
@@ -190,6 +213,8 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
               onToggleMirror={() => setIsMirrored((prev) => !prev)}
               onToggleFacing={toggleFacingMode}
               onBackToOptions={handleBackToOptions}
+              isFlashOn={isFlashOn}
+              onToggleFlash={() => setIsFlashOn((prev) => !prev)}
             />
           </>
         )}

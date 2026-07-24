@@ -1,14 +1,21 @@
-import { ArrowLeft, SwitchCamera, FlipHorizontal } from 'lucide-react';
+import { ArrowLeft, SwitchCamera, FlipHorizontal, Zap, ZapOff } from 'lucide-react';
 import './CameraControls.css';
 
 /**
  * CameraControls
  * Bottom-sheet control bar for the live camera view. Timer, mode, and
  * ratio are all decided upfront on the Options screen now — this bar
- * only holds the two things worth adjusting in the moment: mirror and
- * front/back camera.
+ * holds the things worth adjusting in the moment: mirror, front/back
+ * camera, and flash.
  */
-function CameraControls({ isMirrored, onToggleMirror, onToggleFacing, onBackToOptions }) {
+function CameraControls({
+  isMirrored,
+  onToggleMirror,
+  onToggleFacing,
+  onBackToOptions,
+  isFlashOn,
+  onToggleFlash,
+}) {
   return (
     <div className="camera-controls film-edge">
       <button className="control-button" onClick={onBackToOptions} aria-label="Back to options">
@@ -29,6 +36,16 @@ function CameraControls({ isMirrored, onToggleMirror, onToggleFacing, onBackToOp
       >
         <FlipHorizontal size={20} strokeWidth={2} />
         <span className="control-label">Mirror</span>
+      </button>
+
+      <button
+        className={`control-button ${isFlashOn ? 'active' : ''}`}
+        onClick={onToggleFlash}
+        aria-label="Toggle flash"
+        aria-pressed={isFlashOn}
+      >
+        {isFlashOn ? <Zap size={20} strokeWidth={2} /> : <ZapOff size={20} strokeWidth={2} />}
+        <span className="control-label">Flash</span>
       </button>
     </div>
   );

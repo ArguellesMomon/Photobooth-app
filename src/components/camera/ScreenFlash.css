@@ -1,0 +1,29 @@
+.screen-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  opacity: 0;
+  /* Slower fade-out so the flash lingers after the shot, like a real
+     camera flash — ramp-up (below) stays quick since the light needs
+     to hit before the frame is grabbed. */
+  transition: opacity 0.4s ease-out;
+}
+
+.screen-flash-active {
+  opacity: 1;
+  transition: opacity 0.18s ease-in;
+}
+
+.screen-flash-active {
+  opacity: 1;
+  transition: opacity 0.12s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-flash {
+    transition: none;
+  }
+}
