@@ -1,14 +1,10 @@
 /* ============================================
    APP SHELL LAYOUT
-   Clean aged-parchment background — the loud sunburst
-   gradient is reserved for the landing screen only, so
-   the main app reads as calm and professional rather
-   than busy.
    ============================================ */
 
 .app-shell {
   height: 100vh; /* fallback for older browsers */
-  height: 100dvh; /* accounts for mobile browser toolbars (Vercel/mobile Safari address bar) */
+  height: 100dvh; /* accounts for mobile browser toolbars */
   background: var(--color-cream);
   display: flex;
   flex-direction: column;
@@ -29,6 +25,10 @@
   padding: var(--space-md) var(--space-md) var(--space-sm);
   text-align: center;
   flex-shrink: 0;
+
+  /* Keep header above the background */
+  position: relative;
+  z-index: 2;
 }
 
 .app-header h1 {
@@ -43,10 +43,67 @@
   flex-direction: column;
   padding: 0 var(--space-md);
   min-height: 0;
+
+  position: relative;
 }
 
-/* Desktop: give the stage breathing room instead of
-   stretching a phone layout across the screen */
+/* ============================================
+   HUB BACKGROUND
+   ============================================ */
+
+.app-content--hub {
+  background-color: var(--color-cream);
+}
+
+/* Grid */
+.app-content--hub::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(43, 27, 18, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(43, 27, 18, 0.05) 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
+
+  z-index: 0;
+}
+
+/* Soft lighting */
+.app-content--hub::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+
+
+  z-index: 0;
+}
+
+/* Keep Hub above the background */
+.app-content--hub > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   DESKTOP
+   ============================================ */
+
 @media (min-width: 900px) {
   .app-stage {
     max-width: 720px;

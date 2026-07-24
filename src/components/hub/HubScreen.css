@@ -1,127 +1,813 @@
+/* ==========================================================
+   HUB SCREEN
+   ========================================================== */
+
 .hub-screen {
   flex: 1;
   position: relative;
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  /* breathing room */
+  padding: clamp(20px, 5vw, 36px);
+
+
+
+  background-size: 34px 34px;
+
+  animation: screenFade .45s ease-out;
 }
 
-/* Decorative photo strips peeking in from the edges — pure backdrop,
-   never interactive */
-.hub-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+/* paper lighting */
+
+.hub-screen::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  pointer-events:none;
+
+  
+
+  z-index:0;
 }
 
-.hub-strip {
-  position: absolute;
-  width: 132px;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sticker);
+/* subtle grain */
+
+.hub-screen::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  pointer-events:none;
+
+  opacity:.05;
+
+  background-image:
+    radial-gradient(
+      rgba(0,0,0,.2) .45px,
+      transparent .6px
+    );
+
+  background-size:8px 8px;
+
+  mix-blend-mode:multiply;
+
+  z-index:0;
 }
 
-.hub-strip img {
-  display: block;
-  width: 100%;
-  border-radius: var(--radius-sm);
+/* ==========================================================
+   BACKDROP
+   ========================================================== */
+
+.hub-backdrop{
+
+  position:absolute;
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:1;
 }
 
-/* A little piece of "tape" at the top of each strip, like it's pinned up */
-.hub-strip::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-  width: 46px;
-  height: 20px;
-  background: rgba(250, 243, 227, 0.75);
-  border: 1px solid rgba(43, 27, 18, 0.15);
+/* ==========================================================
+   PHOTO STRIPS
+   ========================================================== */
+
+.hub-strip{
+
+  position:absolute;
+
+  width:132px;
+
+  border-radius:var(--radius-sm);
+
+  box-shadow:
+
+    0 14px 30px rgba(0,0,0,.12),
+
+    0 30px 60px rgba(0,0,0,.08);
+
+  opacity:.95;
 }
 
-.hub-strip-left {
-  left: -34px;
-  bottom: 6%;
-  transform: rotate(-11deg);
+.hub-strip img{
+
+  display:block;
+
+  width:100%;
+
+  border-radius:inherit;
+
+  user-select:none;
 }
 
-.hub-strip-right {
-  right: -30px;
-  top: 4%;
-  transform: rotate(9deg);
+/* masking tape */
+
+.hub-strip::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:-10px;
+  left:50%;
+
+  transform:
+    translateX(-50%)
+    rotate(-4deg);
+
+  width:46px;
+  height:18px;
+
+  background:
+    rgba(255,247,228,.82);
+
+  border:
+    1px solid rgba(43,27,18,.12);
+
+  border-radius:2px;
 }
+
+/* ==========================================================
+   LEFT STRIP
+   ========================================================== */
+
+.hub-strip-left{
+
+  left:-36px;
+  bottom:8%;
+
+  transform:rotate(-11deg);
+
+  animation:
+
+    stripLeftEnter .8s cubic-bezier(.22,1,.36,1),
+
+    floatLeft 5.5s ease-in-out .8s infinite;
+}
+
+/* ==========================================================
+   RIGHT STRIP
+   ========================================================== */
+
+.hub-strip-right{
+
+  right:-34px;
+  top:5%;
+
+  transform:rotate(9deg);
+
+  animation:
+
+    stripRightEnter .8s cubic-bezier(.22,1,.36,1),
+
+    floatRight 6s ease-in-out .8s infinite;
+}
+
+/* ==========================================================
+   ENTRANCE ANIMATIONS
+   ========================================================== */
+
+@keyframes screenFade{
+
+  from{
+
+    opacity:0;
+  }
+
+  to{
+
+    opacity:1;
+  }
+
+}
+
+@keyframes stripLeftEnter{
+
+  from{
+
+    opacity:0;
+
+    transform:
+
+      translateX(-80px)
+
+      rotate(-18deg);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+
+      translateX(0)
+
+      rotate(-11deg);
+  }
+
+}
+
+@keyframes stripRightEnter{
+
+  from{
+
+    opacity:0;
+
+    transform:
+
+      translateX(80px)
+
+      rotate(18deg);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+
+      translateX(0)
+
+      rotate(9deg);
+  }
+
+}
+
+/* ==========================================================
+   FLOATING
+   ========================================================== */
+
+@keyframes floatLeft{
+
+  0%,100%{
+
+    transform:
+      rotate(-11deg)
+      translateY(0);
+  }
+
+  50%{
+
+    transform:
+      rotate(-11deg)
+      translateY(-8px);
+  }
+
+}
+
+@keyframes floatRight{
+
+  0%,100%{
+
+    transform:
+      rotate(9deg)
+      translateY(0);
+  }
+
+  50%{
+
+    transform:
+      rotate(9deg)
+      translateY(8px);
+  }
+
+}
+
+/* ==========================================================
+   CONTENT CARD
+   ========================================================== */
 
 .hub-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+
+  width: min(100%, 330px);
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 14px;
+
   text-align: center;
-  padding: var(--space-xl) var(--space-lg);
+
+  padding: 34px 26px 26px;
+
   background: rgba(250, 243, 227, 0.88);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,.45);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.06),
+    0 25px 60px rgba(0,0,0,.10);
+
+  animation:
+    cardEntrance .75s cubic-bezier(.22,1,.36,1);
 }
 
+/* subtle highlight */
+
+.hub-content::before {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,.22),
+      transparent 35%
+    );
+
+}
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+
 .hub-eyebrow {
+
+  margin: 0;
+
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+
+  font-size: .72rem;
+
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+  letter-spacing: .18em;
+
   color: var(--color-espresso-soft);
+
+  opacity: .75;
+
+  animation:
+    fadeUp .55s ease .15s both;
+
 }
 
 .hub-title {
-  font-size: 2rem;
+
+  margin: 0;
+
+  font-size: clamp(2rem, 5vw, 2.35rem);
+
+  font-weight: 700;
+
+  line-height: 1;
+
   color: var(--color-espresso);
-  margin-top: -4px;
+
+  animation:
+    fadeUp .55s ease .25s both;
+
 }
 
 .hub-tagline {
+
+  margin: 0 0 12px;
+
+  max-width: 230px;
+
+  font-size: .96rem;
+
+  line-height: 1.55;
+
   color: var(--color-espresso-soft);
-  margin-bottom: var(--space-sm);
+
+  animation:
+    fadeUp .55s ease .35s both;
+
 }
+
+/* ==========================================================
+   BUTTON GROUP
+   ========================================================== */
 
 .hub-options {
+
+  width: 100%;
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  width: 100%;
-  max-width: 260px;
+
+  gap: 14px;
+
 }
 
+/* ==========================================================
+   BUTTON
+   ========================================================== */
+
 .hub-option {
+
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
-  background: var(--color-rust);
-  color: var(--color-surface);
+  gap: 12px;
+
+  padding: 16px 18px;
+
+  border-radius: 18px;
+
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sticker);
-  transition: transform 0.15s ease;
+
+  font-size: 1rem;
+
+  font-weight: 400;
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background-color .22s ease,
+    color .22s ease,
+    border-color .22s ease;
+
+  animation:
+    buttonEnter .5s cubic-bezier(.22,1,.36,1) forwards;
+
+  opacity: 0;
+
 }
 
+/* first button */
+
+.hub-option:first-child {
+
+  background: var(--color-rust);
+
+  color: white;
+
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.10);
+
+  animation-delay: .45s;
+
+}
+
+/* second button */
+
 .hub-option:last-child {
-  background: var(--color-surface);
+
+  background: rgba(255,255,255,.72);
+
   color: var(--color-espresso);
-  border: 2px solid var(--color-rust);
+
+  border: 2px solid rgba(115,73,48,.18);
+
+  animation-delay: .55s;
+
+}
+
+/* icon */
+
+.hub-option svg {
+
+  flex-shrink: 0;
+
+  transition:
+    transform .25s ease;
+
+}
+
+/* ==========================================================
+   CARD ANIMATION
+   ========================================================== */
+
+@keyframes cardEntrance {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(24px)
+      scale(.96);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+
+  }
+
+}
+
+/* ==========================================================
+   TEXT
+   ========================================================== */
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(10px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+  }
+
+}
+
+/* ==========================================================
+   BUTTON ENTRANCE
+   ========================================================== */
+
+@keyframes buttonEnter {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(18px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+  }
+
+}
+
+/* ==========================================================
+   BUTTON INTERACTIONS
+   ========================================================== */
+
+.hub-option:hover {
+
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 14px 30px rgba(0,0,0,.12);
+
+}
+
+.hub-option:hover svg {
+
+  transform:
+    scale(1.08);
+
 }
 
 .hub-option:active {
-  transform: scale(0.97);
+
+  transform:
+    scale(.97)
+    translateY(2px);
+
 }
 
-@media (max-width: 380px) {
-  .hub-strip {
-    width: 104px;
+.hub-option:focus-visible {
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,.7),
+    0 0 0 7px rgba(165,109,69,.35);
+
+}
+
+/* Primary */
+
+.hub-option:first-child:hover {
+
+  background:
+    #9d5b34;
+
+}
+
+/* Secondary */
+
+.hub-option:last-child:hover {
+
+  background:
+    rgba(255,255,255,.92);
+
+  border-color:
+    rgba(115,73,48,.35);
+
+}
+
+/* ==========================================================
+   OPTIONAL EXIT ANIMATIONS
+   Add the class "hub-screen exiting"
+   before changing screens.
+   ========================================================== */
+
+.hub-screen.exiting .hub-content {
+
+  animation:
+    cardExit
+    .35s
+    forwards;
+
+}
+
+.hub-screen.exiting .hub-strip-left {
+
+  animation:
+    leftExit
+    .35s
+    forwards;
+
+}
+
+.hub-screen.exiting .hub-strip-right {
+
+  animation:
+    rightExit
+    .35s
+    forwards;
+
+}
+
+@keyframes cardExit {
+
+  from {
+
+    opacity:1;
+
+    transform:
+      translateY(0)
+      scale(1);
+
   }
+
+  to {
+
+    opacity:0;
+
+    transform:
+      translateY(-12px)
+      scale(.97);
+
+  }
+
+}
+
+@keyframes leftExit {
+
+  from {
+
+    opacity:1;
+
+    transform:
+      rotate(-11deg);
+
+  }
+
+  to {
+
+    opacity:0;
+
+    transform:
+      translateX(-60px)
+      rotate(-18deg);
+
+  }
+
+}
+
+@keyframes rightExit {
+
+  from {
+
+    opacity:1;
+
+    transform:
+      rotate(9deg);
+
+  }
+
+  to {
+
+    opacity:0;
+
+    transform:
+      translateX(60px)
+      rotate(18deg);
+
+  }
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+  .hub-content {
+
+    width:100%;
+
+    padding:
+      28px
+      22px
+      22px;
+
+    border-radius:22px;
+
+  }
+
+  .hub-title {
+
+    font-size:1.8rem;
+
+  }
+
+  .hub-option {
+
+    padding:
+      14px
+      16px;
+
+    font-size:.96rem;
+
+  }
+
+  .hub-strip {
+
+    width:104px;
+
+  }
+
+}
+
+/* ==========================================================
+   LARGE PHONES
+   ========================================================== */
+
+@media (min-width:480px){
+
+  .hub-content{
+
+    width:350px;
+
+  }
+
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+  *{
+
+    animation:none !important;
+
+    transition:none !important;
+
+    scroll-behavior:auto !important;
+
+  }
+
 }
