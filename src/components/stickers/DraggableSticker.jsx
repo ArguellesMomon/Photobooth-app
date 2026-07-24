@@ -1,4 +1,5 @@
 import { useRef, useCallback } from 'react';
+import { STICKER_SIZE_RATIO } from '../../utils/canvasHelpers';
 import './DraggableSticker.css';
 
 /**
@@ -8,7 +9,7 @@ import './DraggableSticker.css';
  * Position is stored as a percentage of the container so it stays
  * correctly placed across different screen sizes.
  */
-function DraggableSticker({ sticker, containerRef, onUpdate, onRemove, isSelected, onSelect }) {
+function DraggableSticker({ sticker, containerRef, containerWidth, onUpdate, onRemove, isSelected, onSelect }) {
   const dragState = useRef(null);
 
   const handlePointerDown = useCallback((event) => {
@@ -57,13 +58,18 @@ function DraggableSticker({ sticker, containerRef, onUpdate, onRemove, isSelecte
     dragState.current = null;
   }, []);
 
+  // Sized as a fraction of the photo's on-screen width, using the same
+  // ratio the final export uses (as a fraction of the photo's actual
+  // pixel width) — so what you see while editing is what you get.
+  const fontSizePx = (containerWidth || 0) * STICKER_SIZE_RATIO * sticker.scale;
+
   return (
     <div
       className={`draggable-sticker ${isSelected ? 'selected' : ''}`}
       style={{
         left: `${sticker.x}%`,
         top: `${sticker.y}%`,
-        fontSize: `${sticker.scale * 2.5}rem`,
+        fontSize: `${fontSizePx}px`,
       }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}

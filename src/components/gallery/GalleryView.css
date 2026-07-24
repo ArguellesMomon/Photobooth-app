@@ -4,34 +4,57 @@
   flex-direction: column;
   min-height: 0;
   position: relative;
+  animation: galleryFadeIn 0.35s ease-out;
 }
 
 .gallery-top-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
-  padding-bottom: var(--space-xs);
+  padding: var(--space-xs) 0 var(--space-sm);
 }
 
 .gallery-back-button,
 .gallery-select-toggle {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px var(--space-sm);
+  gap: 5px;
+  padding: 7px var(--space-sm) 7px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-espresso);
-  background: var(--color-surface-alt);
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(43, 27, 18, 0.08);
   flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gallery-back-button {
+  justify-self: start;
+}
+
+.gallery-select-toggle {
+  justify-self: end;
+  padding: 7px 10px 7px var(--space-sm);
+}
+
+.gallery-back-button:hover,
+.gallery-select-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(43, 27, 18, 0.14);
+}
+
+.gallery-back-button:active,
+.gallery-select-toggle:active {
+  transform: scale(0.96);
 }
 
 .gallery-select-toggle.active {
   background: var(--color-rust);
   color: var(--color-surface);
+  box-shadow: 0 4px 12px rgba(181, 80, 31, 0.3);
 }
 
 .gallery-top-bar-title {
@@ -39,22 +62,26 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  min-width: 0;
 }
 
 .gallery-top-bar-title h2 {
   font-size: 1.1rem;
   color: var(--color-espresso);
+  white-space: nowrap;
 }
 
 .gallery-count {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--color-espresso-soft);
+  letter-spacing: 0.03em;
 }
 
 .gallery-view-header {
   display: flex;
   align-items: center;
+  padding-bottom: var(--space-xs);
 }
 
 .gallery-preview-image {
@@ -62,6 +89,7 @@
   max-height: 80vh;
   border-radius: var(--radius-md);
   display: block;
+  box-shadow: var(--shadow-sticker);
 }
 
 .gallery-error {
@@ -76,4 +104,16 @@
   color: var(--color-accent-danger);
   background: var(--color-surface);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sticker);
+}
+
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

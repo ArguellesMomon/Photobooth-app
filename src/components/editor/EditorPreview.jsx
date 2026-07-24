@@ -89,6 +89,7 @@ function EditorPreview({
             key={sticker.id}
             sticker={sticker}
             containerRef={containerRef}
+            containerWidth={overlayRect.width}
             onUpdate={onUpdateSticker}
             onRemove={onRemoveSticker}
             isSelected={selectedStickerId === sticker.id}

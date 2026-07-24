@@ -1,4 +1,5 @@
 import { getFilterById } from './filterDefinitions';
+import { applyCssFilterToImageData } from './pixelFilters';
 
 /** Output pixel dimensions for a single photo cell, per ratio. */
 export const RATIOS = {
@@ -98,17 +99,31 @@ export function composeRawShots(shots, captureMode) {
   return captureMode === 'strip' ? composeStrip(shots) : shots[0];
 }
 
-/** Bakes the chosen filter (and film grain, if applicable) permanently into a NEW canvas. */
+/**
+ * Bakes the chosen filter (and film grain, if applicable) permanently into a NEW canvas.
+ *
+ * Filters are applied by hand, pixel-by-pixel, rather than via the canvas
+ * `ctx.filter` property. `ctx.filter` support is inconsistent across
+ * browsers/WebViews (notably older Safari and many embedded/Android
+ * WebViews) — it can be set without error and simply never change the
+ * rendered pixels, which looks exactly like "nothing happens when I tap
+ * a filter." Doing the math ourselves works the same everywhere.
+ */
 export function bakeFilter(sourceCanvas, filterId) {
   const filter = getFilterById(filterId);
   const canvas = document.createElement('canvas');
   canvas.width = sourceCanvas.width;
   canvas.height = sourceCanvas.height;
   const ctx = canvas.getContext('2d');
-  ctx.filter = filter.css === 'none' ? 'none' : filter.css;
   ctx.drawImage(sourceCanvas, 0, 0);
+
+  if (filter.css && filter.css !== 'none') {
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    applyCssFilterToImageData(imageData, filter.css);
+    ctx.putImageData(imageData, 0, 0);
+  }
+
   if (filter.hasGrainOverlay) {
-    ctx.filter = 'none';
     addFilmGrain(ctx, canvas.width, canvas.height);
   }
   return canvas;
@@ -126,11 +141,14 @@ function addFilmGrain(ctx, width, height) {
   }
 }
 
+/** Sticker font size as a fraction of the photo's width, at scale=1. Shared by the live editor preview and the final bake so the two always agree. */
+export const STICKER_SIZE_RATIO = 0.08;
+
 /** Draws placed stickers (percentage-positioned) directly onto a canvas. */
 export function drawStickersOnCanvas(canvas, stickers) {
   const ctx = canvas.getContext('2d');
   stickers.forEach((sticker) => {
-    const fontSize = sticker.scale * canvas.width * 0.08;
+    const fontSize = sticker.scale * canvas.width * STICKER_SIZE_RATIO;
     ctx.font = `${fontSize}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

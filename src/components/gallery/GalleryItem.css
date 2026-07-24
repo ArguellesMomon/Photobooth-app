@@ -1,14 +1,21 @@
 .gallery-item {
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sticker);
   background: var(--color-surface);
-  transition: transform 0.15s ease;
+  padding: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: itemEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 27, 18, 0.18);
 }
 
 .gallery-item:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .gallery-item-image-button {
@@ -16,27 +23,46 @@
   width: 100%;
   aspect-ratio: 1;
   position: relative;
+  border-radius: calc(var(--radius-lg) - 4px);
+  overflow: hidden;
 }
 
 .gallery-item-image-button img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover .gallery-item-image-button img {
+  transform: scale(1.05);
 }
 
 .gallery-item.selected {
-  outline: 3px solid var(--color-amber);
+  box-shadow: 0 0 0 3px var(--color-amber), 0 10px 22px rgba(43, 27, 18, 0.18);
+}
+
+/* Bottom scrim so the overlaid pin/delete buttons stay legible over any photo */
+.gallery-item-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(20, 12, 7, 0.55), transparent);
+  pointer-events: none;
 }
 
 .gallery-item-pin {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 22px;
-  height: 22px;
+  top: 6px;
+  left: 6px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: rgba(250, 243, 227, 0.9);
-  color: var(--color-rust);
+  background: var(--color-rust);
+  color: var(--color-surface);
+  box-shadow: 0 2px 6px rgba(43, 27, 18, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,46 +70,81 @@
 
 .gallery-item-checkbox {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 22px;
-  height: 22px;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--color-espresso);
+  background: rgba(250, 243, 227, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: var(--color-surface);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 
 .gallery-item-checkbox.checked {
   background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-espresso);
+  transform: scale(1.08);
 }
 
+/* Pin/delete float directly on the photo, bottom corners, instead of
+   a separate footer strip — keeps every card a clean, uncluttered
+   square print with actions only a tap away. */
 .gallery-item-actions {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
   display: flex;
-  justify-content: space-around;
-  gap: 4px;
-  padding: 4px;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 .gallery-item-actions button {
-  flex: 1;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 0;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-alt);
-  color: var(--color-espresso-soft);
-  transition: transform 0.15s ease, background 0.15s ease;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(250, 243, 227, 0.9);
+  color: var(--color-espresso);
+  box-shadow: 0 2px 6px rgba(43, 27, 18, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.gallery-item-actions button:hover {
+  transform: scale(1.08);
 }
 
 .gallery-item-actions button:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
 
-.gallery-item-actions button:last-child:active {
+.gallery-item-actions .gallery-item-delete:hover,
+.gallery-item-actions .gallery-item-delete:active {
   background: var(--color-accent-danger);
   color: var(--color-surface);
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item {
+    animation: none;
+  }
 }

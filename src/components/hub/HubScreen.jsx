@@ -30,7 +30,7 @@ function HubScreen({ onSelectCamera, onSelectGallery }) {
           <p className="hub-eyebrow">Welcome to</p>
 
           <h2 className="hub-title">
-            Photobooth
+            Momento
           </h2>
 
           <p className="hub-tagline">

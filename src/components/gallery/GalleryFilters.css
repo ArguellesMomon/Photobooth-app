@@ -1,25 +1,39 @@
 .gallery-filters {
   display: flex;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
+  gap: 6px;
+  padding: 10px var(--space-sm);
   flex-wrap: wrap;
   align-items: center;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-xs);
 }
 
 .chip {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 6px var(--space-sm);
+  padding: 7px var(--space-sm);
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  background: var(--color-surface-alt);
+  font-weight: 600;
+  background: var(--color-surface);
   color: var(--color-espresso-soft);
-  transition: background 0.15s ease, color 0.15s ease;
+  box-shadow: 0 1px 4px rgba(43, 27, 18, 0.06);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(43, 27, 18, 0.12);
+}
+
+.chip:active {
+  transform: scale(0.96);
 }
 
 .chip.active {
-  background: var(--color-amber);
-  color: var(--color-espresso);
-  font-weight: 700;
+  background: var(--color-rust);
+  color: var(--color-surface);
+  box-shadow: 0 3px 10px rgba(181, 80, 31, 0.3);
 }

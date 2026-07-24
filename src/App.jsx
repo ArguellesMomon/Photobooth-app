@@ -31,7 +31,7 @@ function App() {
       <div className="app-stage">
 
         <header className="app-header">
-          <h1>Photobooth</h1>
+          <h1>Momento</h1>
         </header>
 
         <main
@@ -56,6 +56,7 @@ function App() {
           {screen === 'gallery' && (
             <GalleryView
               onBack={() => setScreen('hub')}
+              onTakePhoto={() => setScreen('camera')}
             />
           )}
         </main>

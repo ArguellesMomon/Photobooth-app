@@ -16,7 +16,7 @@ import './GalleryView.css';
  * renders filters/sort, the grid, multi-select batch actions, and a
  * full-size preview modal when a photo is tapped.
  */
-function GalleryView({ onBack }) {
+function GalleryView({ onBack, onTakePhoto }) {
   const gallery = useGallery();
   const { toast, showToast, dismissToast } = useToast();
   const [isSelectMode, setIsSelectMode] = useState(false);
@@ -98,7 +98,7 @@ function GalleryView({ onBack }) {
         />
       </div>
 
-      {!gallery.isLoading && gallery.allCount === 0 && <EmptyState />}
+      {!gallery.isLoading && gallery.allCount === 0 && <EmptyState onTakePhoto={onTakePhoto} />}
 
       {gallery.allCount > 0 && (
         <GalleryGrid

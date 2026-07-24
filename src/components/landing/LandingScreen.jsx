@@ -76,7 +76,7 @@ function LandingScreen({ onComplete }) {
           </p>
 
           <h1 className="landing-title">
-            Photobooth
+            Momento
           </h1>
 
           <p className="landing-tagline">
