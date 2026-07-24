@@ -43,12 +43,15 @@
 .ratio-preview-strip {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 3px;
+  height: 100%;
 }
 
 .ratio-preview-strip span {
   width: 42px;
-  height: 22px;
+  flex: 1 1 0;
+  max-height: 22px;
   background: var(--color-espresso-surface);
   border-radius: 3px;
 }

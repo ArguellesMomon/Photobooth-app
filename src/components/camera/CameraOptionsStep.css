@@ -42,6 +42,14 @@
   margin-top: -12px;
 }
 
+.camera-options-hint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-espresso-soft);
+  margin-top: -8px;
+}
+
 .camera-options-section {
   display: flex;
   flex-direction: column;

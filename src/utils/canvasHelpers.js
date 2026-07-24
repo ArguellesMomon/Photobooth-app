@@ -3,19 +3,20 @@ import { applyCssFilterToImageData } from './pixelFilters';
 
 /** Output pixel dimensions for a single photo cell, per ratio. */
 export const RATIOS = {
-  classic: { id: 'classic', label: 'Classic Strip', width: 600, height: 450 },
+  strip3: { id: 'strip3', label: '3 Strip Photo', width: 600, height: 450, shotCount: 3 },
+  strip4: { id: 'strip4', label: '4 Strip Photo', width: 600, height: 450, shotCount: 4 },
   square: { id: 'square', label: 'Square', width: 900, height: 900 },
   portrait: { id: 'portrait', label: 'Portrait', width: 900, height: 1125 },
 };
 
 /**
  * Which ratios make sense depends on the capture mode — a "strip" is
- * always the tall Classic Strip shape; a single photo is square or
- * portrait, never a multi-shot strip shape.
+ * always the tall multi-shot shape (pick 3 or 4 shots); a single photo
+ * is square or portrait, never a multi-shot strip shape.
  */
 export const RATIOS_BY_MODE = {
   single: ['square', 'portrait'],
-  strip: ['classic'],
+  strip: ['strip3', 'strip4'],
 };
 
 /**
@@ -51,7 +52,7 @@ function drawCover(ctx, source, sourceWidth, sourceHeight, targetWidth, targetHe
 
 /** Captures a single raw (unfiltered) frame from a live <video> element. */
 export function captureVideoFrame(videoEl, ratioId, isMirrored) {
-  const ratio = RATIOS[ratioId] || RATIOS.classic;
+  const ratio = RATIOS[ratioId] || RATIOS.strip3;
   const canvas = document.createElement('canvas');
   canvas.width = ratio.width;
   canvas.height = ratio.height;
@@ -62,7 +63,7 @@ export function captureVideoFrame(videoEl, ratioId, isMirrored) {
 
 /** Converts an uploaded <img> into a raw canvas matching the chosen ratio (upload fallback path). */
 export function imageToCanvas(imgEl, ratioId) {
-  const ratio = RATIOS[ratioId] || RATIOS.classic;
+  const ratio = RATIOS[ratioId] || RATIOS.strip3;
   const canvas = document.createElement('canvas');
   canvas.width = ratio.width;
   canvas.height = ratio.height;

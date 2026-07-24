@@ -10,7 +10,7 @@ function StripReview({ shots, onRetake, onContinue }) {
   return (
     <div className="strip-review film-edge">
       <h3>How do they look?</h3>
-      <div className="strip-review-thumbs">
+      <div className="strip-review-thumbs" data-count={shots.length}>
         {shots.map((canvas, index) => (
           <ShotThumb key={index} canvas={canvas} onRetake={() => onRetake(index)} />
         ))}

@@ -3,7 +3,7 @@ import './CaptureModeToggle.css';
 
 const MODES = [
   { id: 'single', label: 'Single Photo', description: 'One perfect shot', icon: Image },
-  { id: 'strip', label: 'Photo Strip', description: '3 shots in a row', icon: Rows3 },
+  { id: 'strip', label: 'Photo Strip', description: '3 or 4 shots in a row', icon: Rows3 },
 ];
 
 /**

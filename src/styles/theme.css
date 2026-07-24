@@ -12,8 +12,8 @@
   /* Core palette */
   --color-espresso: #2b1b12;       /* primary text/ink — deep camera-body brown, not pure black */
   --color-espresso-soft: #6b4e3d;  /* secondary text */
-  --color-rust: #b5501f;           /* primary accent — shutter button, primary actions */
-  --color-rust-deep: #8c3d18;      /* pressed/hover state for rust */
+  --color-rust: #b5791f;           /* primary accent — shutter button, primary actions */
+  --color-rust-deep: #be781b;      /* pressed/hover state for rust */
   --color-amber: #d9963c;          /* secondary accent — active states, focus rings */
   --color-amber-deep: #b9782a;
 

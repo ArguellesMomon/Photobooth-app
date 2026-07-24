@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { useCamera } from '../../hooks/useCamera';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import { useGallery } from '../../hooks/useGallery';
-import { composeRawShots, imageToCanvas } from '../../utils/canvasHelpers';
+import { composeRawShots, imageToCanvas, RATIOS } from '../../utils/canvasHelpers';
 import { hasGrantedCameraPermission } from '../../utils/cameraPermissionStorage';
 import CameraOptionsStep1 from './CameraOptionsStep1';
 import CameraOptionsStep2 from './CameraOptionsStep2';
@@ -39,7 +39,8 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
   const [composedRaw, setComposedRaw] = useState(null);
 
   const videoRef = useRef(null);
-  const captureFlow = useCaptureFlow({ videoRef, captureMode, ratio, isMirrored, timerDuration });
+  const stripShotCount = RATIOS[ratio]?.shotCount || 3;
+  const captureFlow = useCaptureFlow({ videoRef, captureMode, ratio, isMirrored, timerDuration, stripShotCount });
 
   const handleUploadFallback = (file) => setUploadedFile(file);
 
@@ -103,7 +104,7 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
         captureMode={captureMode}
         onChangeCaptureMode={(mode) => {
           setCaptureMode(mode);
-          setRatio(mode === 'strip' ? 'classic' : 'square');
+          setRatio(mode === 'strip' ? 'strip3' : 'square');
         }}
         onPrevious={onBackToHub}
         onNext={() => setStep('options2')}

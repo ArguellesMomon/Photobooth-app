@@ -1,9 +1,11 @@
 .strip-review {
   flex: 1;
+  min-height: 0; /* lets the thumbs list scroll internally instead of overflowing the screen */
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sticker);
   padding: var(--space-lg);
+  padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,15 +13,36 @@
 }
 
 .strip-review h3 {
+  flex-shrink: 0;
   color: var(--color-espresso);
 }
 
+/* Scrollable region — 3-shot strips usually fit without scrolling, but
+   this guarantees the header and Continue button stay put and never
+   get pushed off-screen (or under a mobile browser's toolbar) no
+   matter how many shots or how small the viewport is. */
 .strip-review-thumbs {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 260px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  width: 100%;
-  max-width: 260px;
+  padding: 2px; /* keeps the focus/shadow ring from clipping at the scroll edge */
+}
+
+/* 4-shot strips lay out as a 2x2 grid instead of one tall column —
+   keeps everything visible on a phone screen without scrolling in
+   the common case. */
+.strip-review-thumbs[data-count='4'] {
+  max-width: 320px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  align-items: start;
 }
 
 .strip-review-thumb {
@@ -48,6 +71,7 @@
 }
 
 .strip-review-continue {
+  flex-shrink: 0;
   margin-top: var(--space-sm);
   padding: var(--space-sm) var(--space-xl);
   background: var(--color-rust);

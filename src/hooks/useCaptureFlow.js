@@ -1,17 +1,25 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { captureVideoFrame } from '../utils/canvasHelpers';
 
-const STRIP_SHOT_COUNT = 3;
+const DEFAULT_STRIP_SHOT_COUNT = 3;
 const FLASH_DURATION_MS = 400;
 
 /**
  * useCaptureFlow
  * Manages the shutter/countdown/multi-shot sequence. For "single" mode
  * this captures one shot; for "strip" mode it walks through
- * STRIP_SHOT_COUNT shots in sequence, and exposes retakeShot so any
- * one shot can be redone without restarting the whole strip.
+ * `stripShotCount` shots in sequence (3 or 4, chosen in the options
+ * step), and exposes retakeShot so any one shot can be redone without
+ * restarting the whole strip.
  */
-export function useCaptureFlow({ videoRef, captureMode, ratio, isMirrored, timerDuration }) {
+export function useCaptureFlow({
+  videoRef,
+  captureMode,
+  ratio,
+  isMirrored,
+  timerDuration,
+  stripShotCount = DEFAULT_STRIP_SHOT_COUNT,
+}) {
   const [shots, setShots] = useState([]);
   const [countdownValue, setCountdownValue] = useState(null);
   const [isReviewing, setIsReviewing] = useState(false);
@@ -20,7 +28,7 @@ export function useCaptureFlow({ videoRef, captureMode, ratio, isMirrored, timer
   const countdownTimerRef = useRef(null);
   const flashTimerRef = useRef(null);
 
-  const totalShots = captureMode === 'strip' ? STRIP_SHOT_COUNT : 1;
+  const totalShots = captureMode === 'strip' ? stripShotCount : 1;
 
   const captureNow = useCallback(() => {
     const canvas = captureVideoFrame(videoRef.current, ratio, isMirrored);

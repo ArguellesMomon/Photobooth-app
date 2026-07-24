@@ -5,7 +5,8 @@ import './CameraOptionsStep.css';
 /**
  * CameraOptionsStep1
  * Step 1 of 3: capture mode only. Previous goes back to the Hub
- * screen; Next moves on to the ratio step.
+ * screen; Next moves on to the ratio step (where, for Photo Strip,
+ * the person also picks 3 or 4 shots).
  */
 function CameraOptionsStep1({ captureMode, onChangeCaptureMode, onPrevious, onNext }) {
   return (

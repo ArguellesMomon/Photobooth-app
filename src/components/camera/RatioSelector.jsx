@@ -1,9 +1,9 @@
 import { RATIOS } from '../../utils/canvasHelpers';
 import './RatioSelector.css';
 
-// Real aspect ratios for the simple shapes; Classic Strip gets its own
-// stacked-rectangles preview instead, since it's a multi-shot strip,
-// not a single box.
+// Real aspect ratios for the simple single-photo shapes; strip ratios
+// get their own stacked-rectangles preview instead (one rectangle per
+// shot), since they're multi-shot strips, not a single box.
 const ASPECT_BY_ID = {
   square: '1 / 1',
   portrait: '4 / 5',
@@ -29,9 +29,11 @@ function RatioSelector({ activeRatio, onSelectRatio, availableRatioIds }) {
           onClick={() => onSelectRatio(ratio.id)}
         >
           <span className="ratio-preview">
-            {ratio.id === 'classic' ? (
+            {ratio.shotCount ? (
               <span className="ratio-preview-strip">
-                <span /><span /><span />
+                {Array.from({ length: ratio.shotCount }).map((_, index) => (
+                  <span key={index} />
+                ))}
               </span>
             ) : (
               <span className="ratio-preview-box" style={{ aspectRatio: ASPECT_BY_ID[ratio.id] }} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logoA.png';
 import stripA from '../../assets/placeholder-strip-a.png';
 import stripB from '../../assets/placeholder-strip-b.png';
 import './LandingScreen.css';
