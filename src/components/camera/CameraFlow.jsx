@@ -191,6 +191,7 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
           <>
             <div className="camera-flow-preview">
               <CameraView stream={stream} isMirrored={isMirrored} videoRef={videoRef} />
+              <ScreenFlash active={captureFlow.screenFlashActive} />
               <CaptureFlash active={captureFlow.justCaptured} />
               <TimerCountdown value={captureFlow.countdownValue} />
               {captureMode === 'strip' && (
@@ -212,6 +213,8 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
               onToggleMirror={() => setIsMirrored((prev) => !prev)}
               onToggleFacing={toggleFacingMode}
               onBackToOptions={handleBackToOptions}
+              isFlashOn={isFlashOn}
+              onToggleFlash={() => setIsFlashOn((prev) => !prev)}
             />
           </>
         )}
