@@ -72,24 +72,32 @@ export function imageToCanvas(imgEl, ratioId) {
   return canvas;
 }
 
-/** Combines an array of raw shot canvases into one tall strip (Classic Strip layout). */
+/**
+ * Combines an array of raw shot canvases into one tall strip (Classic
+ * Strip layout). Only a small GAP is baked in between shots, for
+ * visual separation — no outer margin, so the strip's own edges are
+ * the photo edges. That way "no frame" really means no border, and
+ * a frame picked afterward (e.g. a colored border) wraps cleanly
+ * around the strip instead of layering on top of a built-in one.
+ */
 export function composeStrip(shotCanvases) {
-  const PADDING = 24;
   const GAP = 16;
   const cellWidth = shotCanvases[0].width;
   const cellHeight = shotCanvases[0].height;
 
   const canvas = document.createElement('canvas');
-  canvas.width = cellWidth + PADDING * 2;
-  canvas.height = cellHeight * shotCanvases.length + GAP * (shotCanvases.length - 1) + PADDING * 2;
+  canvas.width = cellWidth;
+  canvas.height = cellHeight * shotCanvases.length + GAP * (shotCanvases.length - 1);
   const ctx = canvas.getContext('2d');
 
+  // Fill just the gap color so the seams between shots read as a thin
+  // divider rather than transparent (which would turn black on JPEG export).
   ctx.fillStyle = '#faf3e3';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   shotCanvases.forEach((shotCanvas, index) => {
-    const y = PADDING + index * (cellHeight + GAP);
-    ctx.drawImage(shotCanvas, PADDING, y);
+    const y = index * (cellHeight + GAP);
+    ctx.drawImage(shotCanvas, 0, y);
   });
 
   return canvas;

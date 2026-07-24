@@ -1,6 +1,14 @@
 import { FRAME_STYLES } from './frameDefinitions';
 import './FramePicker.css';
 
+// Frames that accept a typed caption. 'none' and 'film' don't have a
+// spot for one — film's border is thin and busy with sprocket holes.
+const FRAMES_WITH_CAPTION = ['color', 'polaroid', 'black', 'momento'];
+
+const CAPTION_PLACEHOLDERS = {
+  momento: 'Add a caption (default: MOMENTO)',
+};
+
 /**
  * FramePicker
  * Lets the user pick a frame preset, plus a color picker and caption
@@ -36,13 +44,13 @@ function FramePicker({ activeFrameId, onSelectFrame, customColor, onChangeColor,
         </div>
       )}
 
-      {(activeFrameId === 'color' || activeFrameId === 'polaroid') && (
+      {FRAMES_WITH_CAPTION.includes(activeFrameId) && (
         <div className="frame-custom-row">
           <label className="sr-only" htmlFor="frame-caption">Caption text</label>
           <input
             id="frame-caption"
             type="text"
-            placeholder="Add a caption..."
+            placeholder={CAPTION_PLACEHOLDERS[activeFrameId] || 'Add a caption...'}
             maxLength={24}
             value={customText}
             onChange={(e) => onChangeText(e.target.value)}
