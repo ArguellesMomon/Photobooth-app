@@ -1,10 +1,10 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useMemo } from 'react';
 import EditorPreview from './EditorPreview';
 import EditorToolbar from './EditorToolbar';
 import PhotoResultViewer from './PhotoResultViewer';
 import DevelopingOverlay from '../shared/DevelopingOverlay';
-import { bakeFilter, drawStickersOnCanvas } from '../../utils/canvasHelpers';
-import { applyFrame } from '../frames/frameDefinitions';
+import { bakeFilter, drawStickersOnCanvas, RATIOS } from '../../utils/canvasHelpers';
+import { applyFrame, ensureCaptionFontLoaded } from '../frames/frameDefinitions';
 import { useImageCompression } from '../../hooks/useImageCompression';
 import './PhotoEditor.css';
 
@@ -33,6 +33,16 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
   const [savedStripId, setSavedStripId] = useState(null);
   const [saveError, setSaveError] = useState(null);
 
+  // Only meaningful in strip mode: tells applyFrame how the flush-
+  // stacked strip divides into individual shots, so it can insert a
+  // frame-matched gap (or none, for frames that want shots flush).
+  const stripLayout = useMemo(
+    () => (captureMode === 'strip'
+      ? { shotCount: RATIOS[ratio]?.shotCount, cellHeight: RATIOS[ratio]?.height }
+      : null),
+    [captureMode, ratio],
+  );
+
   const handleAddSticker = useCallback((emoji) => {
     const id = `sticker-${stickerIdCounter++}`;
     setStickers((prev) => [...prev, { id, emoji, x: 50, y: 50, scale: 1 }]);
@@ -57,7 +67,8 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
       // frame always sits on top and stickers sit above the filtered photo
       let finalCanvas = bakeFilter(rawCanvas, filterId);
       finalCanvas = drawStickersOnCanvas(finalCanvas, stickers);
-      finalCanvas = applyFrame(finalCanvas, frameId, customColor, customText);
+      await ensureCaptionFontLoaded(frameId);
+      finalCanvas = applyFrame(finalCanvas, frameId, customColor, customText, stripLayout);
 
       const blob = await compressCanvas(finalCanvas);
       setFinalBlob(blob);
@@ -69,7 +80,7 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
       setSaveError('Storage full — delete some strips or pin your favorites.');
       setStage('editing');
     }
-  }, [rawCanvas, filterId, stickers, frameId, customColor, customText, compressCanvas, onSaved, captureMode, ratio]);
+  }, [rawCanvas, filterId, stickers, frameId, customColor, customText, stripLayout, compressCanvas, onSaved, captureMode, ratio]);
 
   const handleEditAgain = useCallback(async () => {
     if (savedStripId) {
@@ -110,6 +121,7 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
         frameId={frameId}
         customColor={customColor}
         customText={customText}
+        stripLayout={stripLayout}
         stickers={stickers}
         onUpdateSticker={handleUpdateSticker}
         onRemoveSticker={handleRemoveSticker}

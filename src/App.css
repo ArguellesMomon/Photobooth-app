@@ -48,59 +48,6 @@
 }
 
 /* ============================================
-   HUB BACKGROUND
-   ============================================ */
-
-.app-content--hub {
-  background-color: var(--color-cream);
-}
-
-/* Grid */
-.app-content--hub::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(
-      rgba(43, 27, 18, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(43, 27, 18, 0.05) 1px,
-      transparent 1px
-    );
-
-  background-size: 36px 36px;
-
-  z-index: 0;
-}
-
-/* Soft lighting */
-.app-content--hub::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  pointer-events: none;
-
-
-
-  z-index: 0;
-}
-
-/* Keep Hub above the background */
-.app-content--hub > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* ============================================
    DESKTOP
    ============================================ */
 

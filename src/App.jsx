@@ -26,6 +26,19 @@ function App() {
     );
   }
 
+  // Hub gets the same full-viewport treatment as Landing — its own
+  // grid background and floating strips need the whole screen to
+  // bleed into, not the header-and-max-width-boxed app-content area
+  // that Camera/Gallery use.
+  if (screen === 'hub') {
+    return (
+      <HubScreen
+        onSelectCamera={() => setScreen('camera')}
+        onSelectGallery={() => setScreen('gallery')}
+      />
+    );
+  }
+
   return (
     <div className="app-shell">
       <div className="app-stage">
@@ -34,18 +47,7 @@ function App() {
           <h1>Momento</h1>
         </header>
 
-        <main
-          className={`app-content ${
-            screen === 'hub' ? 'app-content--hub' : ''
-          }`}
-        >
-          {screen === 'hub' && (
-            <HubScreen
-              onSelectCamera={() => setScreen('camera')}
-              onSelectGallery={() => setScreen('gallery')}
-            />
-          )}
-
+        <main className="app-content">
           {screen === 'camera' && (
             <CameraFlow
               onBackToHub={() => setScreen('hub')}

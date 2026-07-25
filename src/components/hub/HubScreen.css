@@ -3,8 +3,11 @@
    ========================================================== */
 
 .hub-screen {
-  flex: 1;
   position: relative;
+
+  height: 100vh;
+  height: 100dvh;
+
   overflow: hidden;
 
   display: flex;
@@ -14,14 +17,12 @@
   /* breathing room */
   padding: clamp(20px, 5vw, 36px);
 
-
-
-  background-size: 34px 34px;
+  background: var(--color-cream);
 
   animation: screenFade .45s ease-out;
 }
 
-/* paper lighting */
+/* graph paper grid — same treatment as the landing screen */
 
 .hub-screen::before{
 
@@ -32,7 +33,18 @@
 
   pointer-events:none;
 
-  
+  background-image:
+    linear-gradient(
+      rgba(43, 27, 18, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(43, 27, 18, 0.05) 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
 
   z-index:0;
 }

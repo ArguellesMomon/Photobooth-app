@@ -73,31 +73,28 @@ export function imageToCanvas(imgEl, ratioId) {
 }
 
 /**
- * Combines an array of raw shot canvases into one tall strip (Classic
- * Strip layout). Only a small GAP is baked in between shots, for
- * visual separation — no outer margin, so the strip's own edges are
- * the photo edges. That way "no frame" really means no border, and
- * a frame picked afterward (e.g. a colored border) wraps cleanly
- * around the strip instead of layering on top of a built-in one.
+ * Combines an array of raw shot canvases into one tall strip, shots
+ * stacked directly edge-to-edge with zero gap between them.
+ *
+ * Deliberately no gap and no fill color here: whether there's a gap
+ * at all — and what color it is — depends on which frame gets chosen
+ * later (a Polaroid frame wants a white gap, a Black frame wants a
+ * black gap, "None"/"Film Border" want no gap at all). Since frame
+ * choice happens after this runs, baking in a fixed gap here would
+ * either be the wrong color or need to get re-composed anyway.
+ * `applyFrame` handles inserting a frame-matched gap when needed.
  */
 export function composeStrip(shotCanvases) {
-  const GAP = 16;
   const cellWidth = shotCanvases[0].width;
   const cellHeight = shotCanvases[0].height;
 
   const canvas = document.createElement('canvas');
   canvas.width = cellWidth;
-  canvas.height = cellHeight * shotCanvases.length + GAP * (shotCanvases.length - 1);
+  canvas.height = cellHeight * shotCanvases.length;
   const ctx = canvas.getContext('2d');
 
-  // Fill just the gap color so the seams between shots read as a thin
-  // divider rather than transparent (which would turn black on JPEG export).
-  ctx.fillStyle = '#faf3e3';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
   shotCanvases.forEach((shotCanvas, index) => {
-    const y = index * (cellHeight + GAP);
-    ctx.drawImage(shotCanvas, 0, y);
+    ctx.drawImage(shotCanvas, 0, index * cellHeight);
   });
 
   return canvas;

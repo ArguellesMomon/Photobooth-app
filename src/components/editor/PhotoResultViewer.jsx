@@ -51,7 +51,7 @@ function PhotoResultViewer({ blob, captureMode, onEditAgain, onRetake, onViewGal
 
       <div className="photo-result-actions">
         <button className="photo-result-button primary" onClick={handleDownload}>
-          ⬇ Download
+          Download
         </button>
         {canShare && (
           <button className="photo-result-button" onClick={handleShare}>

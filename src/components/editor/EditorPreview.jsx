@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import DraggableSticker from '../stickers/DraggableSticker';
 import { bakeFilter } from '../../utils/canvasHelpers';
-import { applyFrame } from '../frames/frameDefinitions';
+import { applyFrame, ensureCaptionFontLoaded } from '../frames/frameDefinitions';
 import './EditorPreview.css';
 
 /**
@@ -20,6 +20,7 @@ function EditorPreview({
   frameId,
   customColor,
   customText,
+  stripLayout,
   stickers,
   onUpdateSticker,
   onRemoveSticker,
@@ -35,14 +36,30 @@ function EditorPreview({
   useEffect(() => {
     const displayCanvas = canvasRef.current;
     if (!displayCanvas) return;
+    let cancelled = false;
 
-    let composed = bakeFilter(rawCanvas, filterId);
-    composed = applyFrame(composed, frameId, customColor, customText);
+    async function draw() {
+      let composed = bakeFilter(rawCanvas, filterId);
 
-    displayCanvas.width = composed.width;
-    displayCanvas.height = composed.height;
-    displayCanvas.getContext('2d').drawImage(composed, 0, 0);
-  }, [rawCanvas, filterId, frameId, customColor, customText]);
+      // Wait for the frame's caption webfont (if any) to actually be
+      // downloaded before drawing — otherwise the caption would
+      // silently render in a fallback font for a frame or two.
+      await ensureCaptionFontLoaded(frameId);
+      if (cancelled) return;
+
+      composed = applyFrame(composed, frameId, customColor, customText, stripLayout);
+      if (cancelled) return;
+
+      displayCanvas.width = composed.width;
+      displayCanvas.height = composed.height;
+      displayCanvas.getContext('2d').drawImage(composed, 0, 0);
+    }
+
+    draw();
+    return () => {
+      cancelled = true;
+    };
+  }, [rawCanvas, filterId, frameId, customColor, customText, stripLayout]);
 
   // Keep the sticker overlay positioned exactly over the canvas's
   // rendered (letterboxed) bounds — recalculated whenever the canvas's

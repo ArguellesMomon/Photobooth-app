@@ -10,6 +10,15 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 );
 
+// Start fetching the Polaroid/Black caption calligraphy font right away.
+// It's only ever used inside canvas ctx.font, never in real DOM/CSS
+// text, so the browser wouldn't otherwise fetch it until the moment
+// applyFrame first needs it — this just gets a head start so it's
+// already cached by the time the user reaches the frame picker.
+if (typeof document !== 'undefined' && document.fonts) {
+  document.fonts.load("52px 'Great Vibes'").catch(() => {});
+}
+
 // Register the service worker for offline support (Phase 3).
 // Wrapped in a check so it never breaks local dev without HTTPS.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
