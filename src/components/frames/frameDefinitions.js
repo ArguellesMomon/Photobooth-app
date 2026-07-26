@@ -51,7 +51,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.18,
     captionColor: '#2b1b12',
     captionFont: "'Great Vibes', cursive",
-    captionSize: 52,
+    captionSize: 120,
     gapColor: '#faf3e3',
   },
 
@@ -61,7 +61,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.18,
     captionColor: '#ffffff',
     captionFont: "'Great Vibes', cursive",
-    captionSize: 52,
+    captionSize: 120,
     gapColor: '#000000',
   },
 
@@ -72,7 +72,7 @@ const FRAME_CONFIG = {
     defaultCaption: 'MOMENTO',
     captionColor: '#2b1b12',
     captionFont: "'Courier New', monospace",
-    captionSize: 68,
+    captionSize: 120,
     gapColor: '#f5ede0',
   },
 
@@ -83,8 +83,8 @@ const FRAME_CONFIG = {
     defaultCaption: 'MOMENTO',
     captionColor: '#ffffff',
     captionFont: "'Courier New', monospace",
-    captionSize: 68,
-    gapColor: '#f5ede0',
+    captionSize: 120,
+    gapColor: '#000000',
   },
 
   color: {
@@ -109,7 +109,7 @@ const FRAME_CONFIG = {
       background: '#b5791f',
       textColor: '#faf3e3',
       font: "'Abril Fatface', serif",
-      fontSize: 22,
+      fontSize: 120,
       defaultText: 'PHOTO BOOTH',
     },
   },
@@ -128,7 +128,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.16,
     captionColor: '#7a4b2a',
     captionFont: "'Courier New', monospace",
-    captionSize: 34,
+    captionSize: 120,
     topStamp: {
       size: 64,
       text: 'POSTCARD',
@@ -145,7 +145,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.16,
     captionColor: '#5c4331',
     captionFont: "'Trebuchet MS', sans-serif",
-    captionSize: 30,
+    captionSize: 120,
     tapeCorners: true,
     doodleBorder: true,
   },
@@ -157,7 +157,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.12,
     captionColor: '#f8f1ff',
     captionFont: "'Orbitron', sans-serif",
-    captionSize: 34,
+    captionSize: 120,
     glowFrame: true,
     glowColor: '#ff4fd8',
   },
@@ -169,7 +169,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.15,
     captionColor: '#55371e',
     captionFont: "'Courier New', monospace",
-    captionSize: 32,
+    captionSize: 120,
     perforationHoles: true,
     stampBox: true,
   },
@@ -181,7 +181,7 @@ const FRAME_CONFIG = {
     bottomBarRatio: 0.14,
     captionColor: '#8b5f6a',
     captionFont: "'Georgia', serif",
-    captionSize: 30,
+    captionSize: 120,
     laceCorners: true,
   },
 };
@@ -223,7 +223,7 @@ export async function ensureCaptionFontLoaded(frameId) {
  * a `gapColor`, a gap of that color is inserted between shots before
  * the border is drawn.
  */
-export function applyFrame(sourceCanvas, frameId, customColor = '#b5501f', customText = '', stripLayout = null) {
+export function applyFrame(sourceCanvas, frameId, customColor = '#b45219', customText = '', stripLayout = null) {
   if (frameId === 'none') return sourceCanvas;
 
   const style = FRAME_CONFIG[frameId];
@@ -332,7 +332,7 @@ export function applyFrame(sourceCanvas, frameId, customColor = '#b5501f', custo
 
   if (captionText) {
     ctx.fillStyle = style.captionColor;
-    ctx.font = `${style.captionSize || 28}px ${style.captionFont || 'monospace'}`;
+    ctx.font = `${style.captionSize || 120}px ${style.captionFont || 'monospace'}`;
     ctx.textAlign = 'center';
     const textY = bottomBar > 0
       ? border + topBannerHeight + gappedSource.height + bottomBar / 2 + 12
