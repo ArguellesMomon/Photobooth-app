@@ -2,18 +2,27 @@
   display: flex;
   gap: var(--space-xs);
   padding: 0 var(--space-md);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sticker-pack-tabs button {
+  flex-shrink: 0;
   padding: 4px var(--space-md);
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   color: var(--color-espresso-soft);
   background: var(--color-surface-alt);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sticker-pack-tabs button:hover {
+  transform: translateY(-1px);
 }
 
 .sticker-pack-tabs button.active {
   background: var(--color-amber);
   color: var(--color-espresso);
   font-weight: 700;
+  box-shadow: 0 3px 10px rgba(217, 150, 60, 0.35);
 }

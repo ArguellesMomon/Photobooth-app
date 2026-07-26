@@ -8,11 +8,18 @@
   padding: 0 0 var(--space-md);
 }
 
+.editor-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md) var(--space-xs);
+}
+
 .editor-tabs {
   display: flex;
   justify-content: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md) var(--space-xs);
+  flex: 1;
 }
 
 .editor-tabs button {
@@ -43,6 +50,31 @@
 @keyframes iconPop {
   from { transform: scale(0.7); }
   to { transform: scale(1); }
+}
+
+/* Reset-all — only appears once something has actually been edited,
+   so it doesn't clutter the toolbar on a fresh untouched photo */
+.editor-reset-button {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--color-espresso-soft);
+  background: var(--color-surface-alt);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.editor-reset-button:hover {
+  background: var(--color-accent-danger);
+  color: var(--color-surface);
+  transform: rotate(-40deg);
+}
+
+.editor-reset-button:active {
+  transform: scale(0.9) rotate(-40deg);
 }
 
 .editor-panel {

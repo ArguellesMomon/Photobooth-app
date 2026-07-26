@@ -14,8 +14,22 @@ export const FRAME_STYLES = [
   { id: 'polaroid', label: 'Polaroid' },
   { id: 'black', label: 'Black Border' },
   { id: 'momento', label: 'Momento' },
+  { id: 'cream', label: 'Cream Edge' },
+  { id: 'ribbon', label: 'Ribbon' },
+  { id: 'hearts', label: 'Hearts' },
+
+  // More distinctive, more “frame-like”
+  { id: 'postcard', label: 'Postcard' },
+  { id: 'scrapbook', label: 'Scrapbook' },
+  { id: 'neon', label: 'Neon Glow' },
+  { id: 'ticket', label: 'Ticket Stub' },
+  { id: 'lace', label: 'Lace Trim' },
+
   { id: 'color', label: 'Custom Color' },
 ];
+
+// Frames that should never show a caption, even if customText exists.
+const FRAMES_WITHOUT_CAPTION = new Set(['none', 'film', 'cream', 'hearts']);
 
 // Gap inserted between strip shots when a frame has one — see
 // `gapColor` per frame below. `none` and `film` have no `gapColor`
@@ -28,9 +42,8 @@ const FRAME_CONFIG = {
     background: '#2b1b12',
     sprocketHoles: true,
     sprocketColor: '#faf3e3',
-    // No gapColor: a real filmstrip's frames run continuously with no
-    // cuts between them, so shots stay flush inside the sprocket border.
   },
+
   polaroid: {
     border: 60,
     background: '#faf3e3',
@@ -40,6 +53,7 @@ const FRAME_CONFIG = {
     captionSize: 52,
     gapColor: '#faf3e3',
   },
+
   black: {
     border: 60,
     background: '#000000',
@@ -49,6 +63,7 @@ const FRAME_CONFIG = {
     captionSize: 52,
     gapColor: '#000000',
   },
+
   momento: {
     border: 14,
     background: '#f5ede0',
@@ -59,12 +74,103 @@ const FRAME_CONFIG = {
     captionSize: 68,
     gapColor: '#f5ede0',
   },
+
   color: {
     border: 15,
     bottomBarRatio: 0.18,
-
     // background AND gapColor come from customColor at render time, not here
     captionColor: '#ffffff',
+  },
+
+  cream: {
+    border: 16,
+    background: '#f2e4c9',
+    gapColor: '#f2e4c9',
+  },
+
+  ribbon: {
+    border: 24,
+    background: '#3a2618',
+    gapColor: '#3a2618',
+    topBanner: {
+      height: 46,
+      background: '#b5791f',
+      textColor: '#faf3e3',
+      font: "'Abril Fatface', serif",
+      fontSize: 22,
+      defaultText: 'PHOTO BOOTH',
+    },
+  },
+
+  hearts: {
+    border: 26,
+    background: '#2b1b12',
+    gapColor: '#2b1b12',
+    cornerGlyph: '🧡',
+  },
+
+  postcard: {
+    border: 22,
+    background: '#f7efe2',
+    gapColor: '#f7efe2',
+    bottomBarRatio: 0.16,
+    captionColor: '#7a4b2a',
+    captionFont: "'Courier New', monospace",
+    captionSize: 34,
+    topStamp: {
+      size: 64,
+      text: 'POSTCARD',
+      color: '#c97c47',
+      rotate: -8,
+    },
+    cornerDecor: '✦',
+  },
+
+  scrapbook: {
+    border: 28,
+    background: '#efe2c6',
+    gapColor: '#efe2c6',
+    bottomBarRatio: 0.16,
+    captionColor: '#5c4331',
+    captionFont: "'Trebuchet MS', sans-serif",
+    captionSize: 30,
+    tapeCorners: true,
+    doodleBorder: true,
+  },
+
+  neon: {
+    border: 26,
+    background: '#110b1f',
+    gapColor: '#110b1f',
+    bottomBarRatio: 0.12,
+    captionColor: '#f8f1ff',
+    captionFont: "'Orbitron', sans-serif",
+    captionSize: 34,
+    glowFrame: true,
+    glowColor: '#ff4fd8',
+  },
+
+  ticket: {
+    border: 20,
+    background: '#f7ecd1',
+    gapColor: '#f7ecd1',
+    bottomBarRatio: 0.15,
+    captionColor: '#55371e',
+    captionFont: "'Courier New', monospace",
+    captionSize: 32,
+    perforationHoles: true,
+    stampBox: true,
+  },
+
+  lace: {
+    border: 26,
+    background: '#fff8f4',
+    gapColor: '#fff8f4',
+    bottomBarRatio: 0.14,
+    captionColor: '#8b5f6a',
+    captionFont: "'Georgia', serif",
+    captionSize: 30,
+    laceCorners: true,
   },
 };
 
@@ -72,50 +178,38 @@ const CAPTION_FONT_CACHE = new Set();
 
 /**
  * Ensures a frame's caption webfont (if it has one) is actually
- * downloaded before we draw text with it on canvas. Canvas text
- * silently falls back to a default font if the webfont hasn't
- * finished loading yet — and unlike ordinary DOM text, a font family
- * that's only ever referenced inside ctx.font (never applied to real
- * DOM/CSS text) is NOT automatically fetched by the browser just
- * because it's declared via a Google Fonts <link>. It has to be
- * explicitly requested with the Font Loading API.
- *
- * Cached per font so repeated frame switches don't re-request it.
- * Callers should `await` this before calling `applyFrame` for a
- * frame that has a `captionFont`.
+ * downloaded before we draw text with it on canvas.
  */
 export async function ensureCaptionFontLoaded(frameId) {
   const style = FRAME_CONFIG[frameId];
-  if (!style?.captionFont || CAPTION_FONT_CACHE.has(style.captionFont)) return;
+  if (!style) return;
   if (typeof document === 'undefined' || !document.fonts) return;
 
-  try {
-    await document.fonts.load(`${style.captionSize || 28}px ${style.captionFont}`);
-    CAPTION_FONT_CACHE.add(style.captionFont);
-  } catch {
-    // If the font fails to load (offline, blocked request, etc.), the
-    // caption just draws in a fallback font — not worth failing the
-    // whole photo render over a caption typeface.
+  const fontsToLoad = [];
+  if (style.captionFont) fontsToLoad.push({ font: style.captionFont, size: style.captionSize || 28 });
+  if (style.topBanner?.font) fontsToLoad.push({ font: style.topBanner.font, size: style.topBanner.fontSize || 22 });
+
+  for (const { font, size } of fontsToLoad) {
+    if (CAPTION_FONT_CACHE.has(font)) continue;
+    try {
+      await document.fonts.load(`${size}px ${font}`);
+      CAPTION_FONT_CACHE.add(font);
+    } catch {
+      // Fallback font is fine if the webfont is unavailable.
+    }
   }
 }
 
 /**
  * Returns a NEW canvas with the chosen frame drawn around the source
  * canvas. `customColor` only applies to the 'color' frame. `customText`
- * applies to any frame — it overrides that frame's default caption
- * (e.g. Momento's "MOMENTO") if it has one, or adds a caption to frames
- * that don't (Polaroid, Black, Custom Color) when typed in.
+ * applies to any frame — except frames in FRAMES_WITHOUT_CAPTION.
  *
  * `stripLayout` (only relevant in strip capture mode) is
  * `{ shotCount, cellHeight }` describing how the flush-stacked source
  * canvas is divided into individual shots. When the chosen frame has
  * a `gapColor`, a gap of that color is inserted between shots before
- * the border is drawn — so the gap always matches the frame instead
- * of a fixed hardcoded color, and frames with no `gapColor` (None,
- * Film Border) keep the shots perfectly flush.
- *
- * If the frame has a `captionFont`, call `ensureCaptionFontLoaded`
- * first and await it — this function itself stays synchronous.
+ * the border is drawn.
  */
 export function applyFrame(sourceCanvas, frameId, customColor = '#b5501f', customText = '', stripLayout = null) {
   if (frameId === 'none') return sourceCanvas;
@@ -129,29 +223,107 @@ export function applyFrame(sourceCanvas, frameId, customColor = '#b5501f', custo
     : sourceCanvas;
 
   const border = style.border;
+  const topBannerHeight = style.topBanner ? style.topBanner.height : 0;
   const bottomBar = style.bottomBarRatio ? Math.round(gappedSource.height * style.bottomBarRatio) : 0;
 
   const canvas = document.createElement('canvas');
   canvas.width = gappedSource.width + border * 2;
-  canvas.height = gappedSource.height + border * 2 + bottomBar;
+  canvas.height = gappedSource.height + border * 2 + bottomBar + topBannerHeight;
   const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = frameId === 'color' ? customColor : style.background;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+  if (style.glowFrame) {
+    drawGlowFrame(ctx, canvas.width, canvas.height, style.glowColor || '#ff4fd8');
+  }
+
   if (style.sprocketHoles) {
     drawSprocketHoles(ctx, canvas.width, canvas.height, style.sprocketColor);
   }
 
-  ctx.drawImage(gappedSource, border, border);
+  if (style.perforationHoles) {
+    drawPerforationHoles(ctx, canvas.width, canvas.height, '#8b6a3d');
+  }
 
-  const captionText = customText || style.defaultCaption || '';
+  if (style.topBanner) {
+    const banner = style.topBanner;
+    ctx.fillStyle = banner.background;
+    ctx.fillRect(0, 0, canvas.width, banner.height);
+
+    ctx.save();
+    ctx.translate(canvas.width / 2, banner.height / 2);
+    ctx.rotate((banner.rotate || 0) * Math.PI / 180);
+    ctx.fillStyle = banner.textColor;
+    ctx.font = `${banner.fontSize}px ${banner.font}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText((customText || banner.defaultText || '').toUpperCase(), 0, 0);
+    ctx.restore();
+
+    drawTopBannerDecor(ctx, canvas.width, banner.height, banner.textColor);
+  }
+
+  ctx.drawImage(gappedSource, border, border + topBannerHeight);
+
+  if (style.cornerGlyph) {
+    const glyphSize = Math.round(border * 0.9);
+    ctx.font = `${glyphSize}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const topY = topBannerHeight + border / 2;
+    const bottomY = topBannerHeight + border + gappedSource.height + border / 2;
+    ctx.fillText(style.cornerGlyph, border / 2, topY);
+    ctx.fillText(style.cornerGlyph, canvas.width - border / 2, topY);
+    ctx.fillText(style.cornerGlyph, border / 2, bottomY);
+    ctx.fillText(style.cornerGlyph, canvas.width - border / 2, bottomY);
+  }
+
+  if (style.cornerDecor) {
+    const decorSize = Math.round(border * 0.7);
+    ctx.font = `${decorSize}px serif`;
+    ctx.fillStyle = style.captionColor || '#000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const topY = topBannerHeight + border / 2;
+    const bottomY = topBannerHeight + border + gappedSource.height + border / 2;
+    ctx.fillText(style.cornerDecor, border / 2, topY);
+    ctx.fillText(style.cornerDecor, canvas.width - border / 2, topY);
+    ctx.fillText(style.cornerDecor, border / 2, bottomY);
+    ctx.fillText(style.cornerDecor, canvas.width - border / 2, bottomY);
+  }
+
+  if (style.tapeCorners) {
+    drawTape(ctx, 12, topBannerHeight + 10, 54, 20, -12);
+    drawTape(ctx, canvas.width - 66, topBannerHeight + 10, 54, 20, 12);
+  }
+
+  if (style.doodleBorder) {
+    drawDoodleBorder(ctx, canvas.width, canvas.height, topBannerHeight, '#7a624d');
+  }
+
+  if (style.stampBox) {
+    drawStampBox(ctx, canvas.width, topBannerHeight, border, canvas.height, '#7a4a22');
+  }
+
+  if (style.laceCorners) {
+    drawLaceCorners(ctx, canvas.width, canvas.height, topBannerHeight, '#d9b8c2');
+  }
+
+  // Caption rendering:
+  // - ribbon uses its top banner instead
+  // - film / cream / hearts never show any caption at all
+  // - other frames can use customText or a default caption
+  const captionText = style.topBanner || FRAMES_WITHOUT_CAPTION.has(frameId)
+    ? ''
+    : (customText || style.defaultCaption || '');
+
   if (captionText) {
     ctx.fillStyle = style.captionColor;
     ctx.font = `${style.captionSize || 28}px ${style.captionFont || 'monospace'}`;
     ctx.textAlign = 'center';
     const textY = bottomBar > 0
-      ? border + gappedSource.height + bottomBar / 2 + 12
+      ? border + topBannerHeight + gappedSource.height + bottomBar / 2 + 12
       : canvas.height - 12;
     ctx.fillText(captionText, canvas.width / 2, textY);
   }
@@ -162,9 +334,7 @@ export function applyFrame(sourceCanvas, frameId, customColor = '#b5501f', custo
 /**
  * Re-slices a flush-stacked strip (shots back-to-back with zero gap,
  * each exactly `cellHeight` tall) into a NEW canvas with `gapColor`
- * inserted between each shot. Slicing is safe/deterministic because
- * composeStrip always stacks shots with no gap in the first place —
- * shot boundaries are just multiples of cellHeight.
+ * inserted between each shot.
  */
 function insertStripGaps(sourceCanvas, shotCount, cellHeight, gapColor) {
   const canvas = document.createElement('canvas');
@@ -197,4 +367,106 @@ function drawSprocketHoles(ctx, width, height, holeColor) {
     ctx.fillRect(6, y, holeSize, holeSize);
     ctx.fillRect(width - 6 - holeSize, y, holeSize, holeSize);
   }
+}
+
+function drawPerforationHoles(ctx, width, height, holeColor) {
+  const holeWidth = 8;
+  const holeHeight = 10;
+  const spacing = 24;
+  ctx.fillStyle = holeColor;
+  for (let x = spacing; x < width - spacing; x += spacing) {
+    ctx.fillRect(x, 4, holeWidth, holeHeight);
+    ctx.fillRect(x, height - 14, holeWidth, holeHeight);
+  }
+}
+
+function drawGlowFrame(ctx, width, height, glowColor) {
+  ctx.save();
+  ctx.shadowColor = glowColor;
+  ctx.shadowBlur = 24;
+  ctx.strokeStyle = glowColor;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(6, 6, width - 12, height - 12);
+  ctx.restore();
+
+  ctx.save();
+  ctx.shadowColor = glowColor;
+  ctx.shadowBlur = 12;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(14, 14, width - 28, height - 28);
+  ctx.restore();
+}
+
+function drawTopBannerDecor(ctx, width, bannerHeight, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(20, bannerHeight / 2, 4, 0, Math.PI * 2);
+  ctx.arc(width - 20, bannerHeight / 2, 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawTape(ctx, x, y, w, h, angleDeg) {
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate(angleDeg * Math.PI / 180);
+  ctx.fillStyle = 'rgba(255, 243, 214, 0.75)';
+  ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.strokeStyle = 'rgba(120, 96, 65, 0.25)';
+  ctx.strokeRect(-w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+
+function drawDoodleBorder(ctx, width, height, topBannerHeight, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 6]);
+  ctx.strokeRect(10, topBannerHeight + 10, width - 20, height - topBannerHeight - 20);
+  ctx.restore();
+}
+
+function drawStampBox(ctx, width, topBannerHeight, border, totalHeight, color) {
+  const boxW = 92;
+  const boxH = 38;
+  const x = width - border - boxW - 8;
+  const y = topBannerHeight + border + 8;
+
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([]);
+  ctx.strokeRect(x, y, boxW, boxH);
+
+  ctx.font = '12px monospace';
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('STAMP', x + boxW / 2, y + boxH / 2);
+  ctx.restore();
+}
+
+function drawLaceCorners(ctx, width, height, topBannerHeight, color) {
+  const r = 14;
+  const corners = [
+    [18, topBannerHeight + 18],
+    [width - 18, topBannerHeight + 18],
+    [18, height - 18],
+    [width - 18, height - 18],
+  ];
+
+  ctx.save();
+  ctx.fillStyle = color;
+  for (const [cx, cy] of corners) {
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI * 2 * i) / 8;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
 }

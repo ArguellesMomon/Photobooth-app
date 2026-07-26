@@ -3,6 +3,7 @@
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-md);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .filter-option {
@@ -11,23 +12,41 @@
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.filter-option:hover {
+  transform: translateY(-2px);
+}
+
+.filter-option:active {
+  transform: scale(0.94);
 }
 
 .filter-swatch {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d9963c, #8c3d18);
+  object-fit: cover;
+  background: linear-gradient(135deg, #d9963c, #8c3d18); /* shows briefly before the real thumbnail is ready */
   border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(43, 27, 18, 0.18);
   display: block;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .filter-option.active .filter-swatch {
   border-color: var(--color-amber);
+  box-shadow: 0 0 0 3px rgba(217, 150, 60, 0.3), 0 2px 8px rgba(43, 27, 18, 0.18);
 }
 
 .filter-label {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--color-espresso-soft);
+}
+
+.filter-option.active .filter-label {
+  color: var(--color-espresso);
+  font-weight: 700;
 }

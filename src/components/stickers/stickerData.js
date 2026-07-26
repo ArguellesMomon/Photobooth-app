@@ -38,4 +38,28 @@ export const STICKER_PACKS = [
     ],
   },
 
+  {
+    id: 'party',
+    label: 'Party',
+    stickers: [
+      '🎉', '🥳', '🎊', '🍾', '🎈', '🪩', '🎶', '✨',
+    ],
+  },
+
+  {
+    id: 'cool',
+    label: 'Cool',
+    stickers: [
+      '😎', '🕶️', '✌️', '🤙', '🔥', '💯', '🖤', '⚡',
+    ],
+  },
+
+  {
+    id: 'retro',
+    label: 'Retro',
+    stickers: [
+      '📷', '📸', '🎞️', '📼', '☎️', '📻', '🕰️', '💫',
+    ],
+  },
+
 ];

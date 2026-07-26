@@ -3,7 +3,7 @@ import EditorPreview from './EditorPreview';
 import EditorToolbar from './EditorToolbar';
 import PhotoResultViewer from './PhotoResultViewer';
 import DevelopingOverlay from '../shared/DevelopingOverlay';
-import { bakeFilter, drawStickersOnCanvas, RATIOS } from '../../utils/canvasHelpers';
+import { bakeFilter, drawStickersOnCanvas, createThumbnailDataUrl, RATIOS } from '../../utils/canvasHelpers';
 import { applyFrame, ensureCaptionFontLoaded } from '../frames/frameDefinitions';
 import { useImageCompression } from '../../hooks/useImageCompression';
 import './PhotoEditor.css';
@@ -43,6 +43,12 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
     [captureMode, ratio],
   );
 
+  // A small real-photo thumbnail for the filter picker's swatches —
+  // computed once per photo, not on every filter change.
+  const photoThumbnail = useMemo(() => createThumbnailDataUrl(rawCanvas), [rawCanvas]);
+
+  const hasEdits = filterId !== 'none' || stickers.length > 0 || frameId !== 'none';
+
   const handleAddSticker = useCallback((emoji) => {
     const id = `sticker-${stickerIdCounter++}`;
     setStickers((prev) => [...prev, { id, emoji, x: 50, y: 50, scale: 1 }]);
@@ -56,6 +62,20 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
   const handleRemoveSticker = useCallback((id) => {
     setStickers((prev) => prev.filter((s) => s.id !== id));
     setSelectedStickerId(null);
+  }, []);
+
+  const handleClearStickers = useCallback(() => {
+    setStickers([]);
+    setSelectedStickerId(null);
+  }, []);
+
+  const handleResetAll = useCallback(() => {
+    setFilterId('none');
+    setStickers([]);
+    setSelectedStickerId(null);
+    setFrameId('none');
+    setCustomColor('#b5501f');
+    setCustomText('');
   }, []);
 
   const handleFinalize = useCallback(async () => {
@@ -132,7 +152,10 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
       <EditorToolbar
         filterId={filterId}
         onSelectFilter={setFilterId}
+        photoThumbnail={photoThumbnail}
         onAddSticker={handleAddSticker}
+        stickerCount={stickers.length}
+        onClearStickers={handleClearStickers}
         frameId={frameId}
         onSelectFrame={setFrameId}
         customColor={customColor}
@@ -140,6 +163,8 @@ function PhotoEditor({ rawCanvas, captureMode, ratio, onSaved, onDiscardSaved, o
         customText={customText}
         onChangeText={setCustomText}
         onFinalize={handleFinalize}
+        onResetAll={handleResetAll}
+        hasEdits={hasEdits}
         saveError={saveError}
       />
     </div>

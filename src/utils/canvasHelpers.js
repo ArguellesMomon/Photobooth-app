@@ -150,6 +150,29 @@ function addFilmGrain(ctx, width, height) {
 /** Sticker font size as a fraction of the photo's width, at scale=1. Shared by the live editor preview and the final bake so the two always agree. */
 export const STICKER_SIZE_RATIO = 0.08;
 
+/**
+ * Creates a small square JPEG data URL cropped from the center of a
+ * canvas — used for the filter picker's swatches so people preview
+ * each filter on their own actual photo instead of a generic
+ * placeholder graphic. This only feeds a decorative CSS `filter`
+ * preview, never the real export (that always goes through the
+ * pixel-accurate bakeFilter above), so relying on the browser's CSS
+ * filter support here is fine.
+ */
+export function createThumbnailDataUrl(sourceCanvas, size = 100) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const side = Math.min(sourceCanvas.width, sourceCanvas.height);
+  const sx = (sourceCanvas.width - side) / 2;
+  const sy = (sourceCanvas.height - side) / 2;
+  ctx.drawImage(sourceCanvas, sx, sy, side, side, 0, 0, size, size);
+
+  return canvas.toDataURL('image/jpeg', 0.7);
+}
+
 /** Draws placed stickers (percentage-positioned) directly onto a canvas. */
 export function drawStickersOnCanvas(canvas, stickers) {
   const ctx = canvas.getContext('2d');

@@ -3,10 +3,14 @@ import './FilterPicker.css';
 
 /**
  * FilterPicker
- * Horizontal row of filter swatches. Selecting one updates the live
- * preview instantly (filter is applied via CSS in the parent).
+ * Horizontal row of filter swatches, each showing the person's own
+ * captured photo with that filter applied — not a generic placeholder
+ * — so they can actually see what a filter will look like before
+ * tapping it. Selecting one updates the real live preview in the
+ * canvas above (this swatch preview is a lightweight CSS approximation
+ * of the same effect, just for browsing).
  */
-function FilterPicker({ activeFilterId, onSelectFilter }) {
+function FilterPicker({ activeFilterId, onSelectFilter, photoThumbnail }) {
   return (
     <div className="filter-picker" role="tablist" aria-label="Filters">
       {FILTERS.map((filter) => (
@@ -17,7 +21,16 @@ function FilterPicker({ activeFilterId, onSelectFilter }) {
           className={`filter-option ${activeFilterId === filter.id ? 'active' : ''}`}
           onClick={() => onSelectFilter(filter.id)}
         >
-          <span className="filter-swatch" style={{ filter: filter.css }} />
+          {photoThumbnail ? (
+            <img
+              className="filter-swatch"
+              src={photoThumbnail}
+              alt=""
+              style={{ filter: filter.css }}
+            />
+          ) : (
+            <span className="filter-swatch" style={{ filter: filter.css }} />
+          )}
           <span className="filter-label">{filter.label}</span>
         </button>
       ))}
