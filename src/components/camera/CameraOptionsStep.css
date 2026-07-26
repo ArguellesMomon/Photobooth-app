@@ -3,12 +3,27 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  background: var(--color-surface);
+  background-color: var(--color-surface);
+  background-image: var(--texture-grain);
+  background-blend-mode: multiply;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sticker);
   padding: var(--space-xl) var(--space-lg);
   position: relative;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  animation: stepSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stepSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* Subtle decorative glow in the corner, echoing the landing screen's
@@ -82,7 +97,12 @@
   font-family: var(--font-display);
   font-size: 1rem;
   box-shadow: var(--shadow-sticker);
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.camera-options-nav button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 27, 18, 0.22);
 }
 
 .camera-options-nav button:active {

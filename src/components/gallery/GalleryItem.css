@@ -1,21 +1,49 @@
 .gallery-item {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sticker);
+  border-radius: var(--radius-sm);
+  overflow: visible; /* let the pushpin poke above the card edge */
   background: var(--color-surface);
-  padding: 4px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 6px 6px 0;
+  box-shadow: var(--shadow-photo-rest);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   animation: itemEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.gallery-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(43, 27, 18, 0.18);
+/* Hovering (or focusing) lifts the print off the board and straightens
+   it — like picking it up to look closer. */
+.gallery-item:hover,
+.gallery-item:focus-within {
+  transform: rotate(0deg) translateY(-6px) scale(1.04);
+  box-shadow: var(--shadow-photo-lift);
+  z-index: 2;
 }
 
 .gallery-item:active {
-  transform: scale(0.97);
+  transform: rotate(0deg) scale(0.97);
+}
+
+.gallery-item.selected {
+  transform: rotate(0deg);
+  box-shadow: 0 0 0 3px var(--color-amber), var(--shadow-photo-lift);
+  z-index: 1;
+}
+
+/* Pushpin — a small brass dome centered on the top edge, built from
+   layered gradients so it reads as a rounded metal head with a
+   highlight, no image asset needed. */
+.gallery-item-pushpin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 45%),
+    var(--color-rust);
+  box-shadow: 0 2px 3px rgba(43, 27, 18, 0.45);
 }
 
 .gallery-item-image-button {
@@ -23,7 +51,7 @@
   width: 100%;
   aspect-ratio: 1;
   position: relative;
-  border-radius: calc(var(--radius-lg) - 4px);
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -38,10 +66,6 @@
   transform: scale(1.05);
 }
 
-.gallery-item.selected {
-  box-shadow: 0 0 0 3px var(--color-amber), 0 10px 22px rgba(43, 27, 18, 0.18);
-}
-
 /* Bottom scrim so the overlaid pin/delete buttons stay legible over any photo */
 .gallery-item-scrim {
   position: absolute;
@@ -53,12 +77,12 @@
   pointer-events: none;
 }
 
-.gallery-item-pin {
+.gallery-item-favorite {
   position: absolute;
   top: 6px;
   left: 6px;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--color-rust);
   color: var(--color-surface);
@@ -91,14 +115,14 @@
   transform: scale(1.08);
 }
 
-/* Pin/delete float directly on the photo, bottom corners, instead of
-   a separate footer strip — keeps every card a clean, uncluttered
-   square print with actions only a tap away. */
+/* Pin/delete float directly on the photo, bottom corners, so every
+   card stays a clean print with actions only a tap away — always
+   visible (not hover-gated), since this is a phone-first app. */
 .gallery-item-actions {
   position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -132,14 +156,32 @@
   color: var(--color-surface);
 }
 
+/* Caption strip — mode + date in the typewriter font, like a note
+   scrawled along a polaroid's bottom margin. */
+.gallery-item-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 3px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: var(--color-espresso-soft);
+}
+
+.gallery-item-caption-date {
+  opacity: 0.75;
+}
+
 @keyframes itemEnter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.96);
+    transform: rotate(var(--tilt, 0deg)) translateY(10px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(var(--tilt, 0deg)) translateY(0) scale(1);
   }
 }
 

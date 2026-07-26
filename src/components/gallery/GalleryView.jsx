@@ -126,11 +126,15 @@ function GalleryView({ onBack, onTakePhoto }) {
 
       <Modal isOpen={!!openedItem} onClose={() => setOpenedItem(null)}>
         {previewUrl && (
-          <img
-            src={previewUrl}
-            alt="Full-size photo"
-            className="gallery-preview-image"
-          />
+          <div className="gallery-preview-frame">
+            <span className="gallery-preview-sprockets" aria-hidden="true" />
+            <img
+              src={previewUrl}
+              alt="Full-size photo"
+              className="gallery-preview-image"
+            />
+            <span className="gallery-preview-sprockets" aria-hidden="true" />
+          </div>
         )}
       </Modal>
 

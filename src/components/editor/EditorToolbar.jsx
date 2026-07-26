@@ -37,7 +37,9 @@ function EditorToolbar({
             className={activeTab === id ? 'active' : ''}
             onClick={() => setActiveTab(id)}
           >
-            <Icon size={18} strokeWidth={1.75} />
+            <span className="editor-tab-icon">
+              <Icon size={18} strokeWidth={1.75} />
+            </span>
             <span>{label}</span>
           </button>
         ))}

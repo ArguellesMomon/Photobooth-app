@@ -10,7 +10,9 @@ function TimerCountdown({ value }) {
   if (value === null) return null;
   return (
     <div className="timer-countdown" aria-live="assertive">
-      {value}
+      <span className="timer-countdown-ring" key={value}>
+        {value}
+      </span>
     </div>
   );
 }

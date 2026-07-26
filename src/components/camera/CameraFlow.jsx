@@ -149,6 +149,8 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
   if (step === 'options3') {
     return (
       <CameraOptionsStep3
+        captureMode={captureMode}
+        ratio={ratio}
         timerDuration={timerDuration}
         onChangeTimer={setTimerDuration}
         onPrevious={() => setStep('options2')}

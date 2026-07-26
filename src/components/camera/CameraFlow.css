@@ -10,19 +10,44 @@
   position: relative;
   display: flex;
   min-height: 280px;
+  animation: previewFadeIn 0.3s ease-out;
+}
+
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .camera-flow-shot-count {
   position: absolute;
   top: var(--space-sm);
   left: var(--space-sm);
-  background: rgba(43, 27, 18, 0.65);
+  background: rgba(43, 27, 18, 0.75);
   color: var(--color-surface);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 4px var(--space-sm);
   border-radius: var(--radius-pill);
+  border: 1px solid rgba(242, 228, 201, 0.35);
   z-index: 2;
+  animation: shotCountIn 0.25s ease-out;
+}
+
+@keyframes shotCountIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .camera-flow-shutter-row {

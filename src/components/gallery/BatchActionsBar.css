@@ -2,10 +2,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin: 0 var(--space-sm) var(--space-sm);
   padding: var(--space-sm) var(--space-md);
   background: var(--color-surface);
-  box-shadow: var(--shadow-sheet);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-photo-lift);
+  overflow: hidden; /* clip the film-edge perforation to the rounded corners */
   font-size: 0.85rem;
+  animation: batchBarEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes batchBarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .batch-actions-count {
@@ -29,6 +44,16 @@
   font-weight: 600;
   color: var(--color-espresso);
   background: var(--color-surface-alt);
+  box-shadow: 0 1px 3px rgba(43, 27, 18, 0.15);
+  transition: transform 0.15s ease;
+}
+
+.batch-actions-buttons button:hover {
+  transform: translateY(-1px);
+}
+
+.batch-actions-buttons button:active {
+  transform: scale(0.96);
 }
 
 .batch-actions-buttons button.danger {

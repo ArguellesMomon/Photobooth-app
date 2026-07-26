@@ -28,6 +28,7 @@ function RatioSelector({ activeRatio, onSelectRatio, availableRatioIds }) {
           className={`ratio-card ${activeRatio === ratio.id ? 'active' : ''}`}
           onClick={() => onSelectRatio(ratio.id)}
         >
+          {activeRatio === ratio.id && <span className="ratio-card-stamp" aria-hidden="true">✓</span>}
           <span className="ratio-preview">
             {ratio.shotCount ? (
               <span className="ratio-preview-strip">

@@ -17,3 +17,58 @@
 .camera-view video.mirrored {
   transform: scaleX(-1);
 }
+
+/* Soft vignette + film grain over the live feed for a filmic look,
+   consistent with the grain treatment used elsewhere in the app */
+.camera-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--texture-grain),
+    radial-gradient(ellipse at center, transparent 55%, rgba(20, 12, 7, 0.35) 100%);
+  background-blend-mode: overlay, normal;
+  opacity: 0.5;
+}
+
+/* Viewfinder corner brackets — four small L-shapes, one per corner */
+.camera-view-bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(242, 228, 201, 0.85);
+  pointer-events: none;
+}
+
+.camera-view-bracket.top-left {
+  top: var(--space-sm);
+  left: var(--space-sm);
+  border-top: 3px solid;
+  border-left: 3px solid;
+  border-radius: 4px 0 0 0;
+}
+
+.camera-view-bracket.top-right {
+  top: var(--space-sm);
+  right: var(--space-sm);
+  border-top: 3px solid;
+  border-right: 3px solid;
+  border-radius: 0 4px 0 0;
+}
+
+.camera-view-bracket.bottom-left {
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+  border-radius: 0 0 0 4px;
+}
+
+.camera-view-bracket.bottom-right {
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  border-bottom: 3px solid;
+  border-right: 3px solid;
+  border-radius: 0 0 4px 0;
+}

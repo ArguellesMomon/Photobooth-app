@@ -1,5 +1,6 @@
 import CaptureModeToggle from './CaptureModeToggle';
 import WizardProgress from './WizardProgress';
+import OptionsPreviewCard from './OptionsPreviewCard';
 import './CameraOptionsStep.css';
 
 /**
@@ -12,8 +13,10 @@ function CameraOptionsStep1({ captureMode, onChangeCaptureMode, onPrevious, onNe
   return (
     <div className="camera-options-screen">
       <WizardProgress currentStep={1} totalSteps={3} />
-      <h2 className="camera-options-title">Pick Your Style</h2>
+      <h2 className="camera-options-title">What's Your Style?</h2>
       <p className="camera-options-step-label">Step 1 — Photo Type</p>
+
+      <OptionsPreviewCard captureMode={captureMode} />
 
       <div className="camera-options-section">
         <CaptureModeToggle captureMode={captureMode} onChange={onChangeCaptureMode} />

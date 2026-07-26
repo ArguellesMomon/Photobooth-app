@@ -9,6 +9,7 @@
   align-items: center;
   justify-content: center;
   transition: transform 0.15s ease;
+  animation: breathe-glow 2.4s ease-out infinite;
 }
 
 .shutter-inner {
@@ -16,6 +17,11 @@
   height: 52px;
   border-radius: 50%;
   background: var(--color-rust);
+  transition: transform 0.15s ease;
+}
+
+.shutter-button:hover:not(:disabled) .shutter-inner {
+  transform: scale(1.06);
 }
 
 .shutter-button:active {
@@ -24,4 +30,5 @@
 
 .shutter-button:disabled {
   opacity: 0.5;
+  animation: none;
 }

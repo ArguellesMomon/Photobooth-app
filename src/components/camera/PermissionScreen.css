@@ -1,6 +1,8 @@
 .permission-screen {
   flex: 1;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
+  background-image: var(--texture-grain);
+  background-blend-mode: multiply;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sticker);
   display: flex;
@@ -13,8 +15,33 @@
 }
 
 .permission-icon {
-  font-size: 3rem;
   margin-bottom: var(--space-sm);
+}
+
+/* Built from rings rather than an emoji, so it matches the app's own
+   camera-lens motif instead of the OS's default emoji art */
+.permission-icon-lens {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--color-espresso-surface);
+  box-shadow: 0 6px 18px rgba(43, 27, 18, 0.3);
+}
+
+.permission-icon-lens-inner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5), var(--color-rust) 70%);
+  border: 3px solid var(--color-amber);
+}
+
+/* Gentle "tap me" breathing glow while waiting for the permission tap */
+.permission-icon.ready .permission-icon-lens {
+  animation: breathe-glow 2.2s ease-out infinite;
 }
 
 .permission-screen h2 {
@@ -37,7 +64,12 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-sticker);
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.permission-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 27, 18, 0.24);
 }
 
 .permission-button:active {

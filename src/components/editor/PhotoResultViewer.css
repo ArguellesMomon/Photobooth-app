@@ -8,7 +8,9 @@
 
 .photo-result-frame {
   flex: 1;
-  background: var(--color-espresso-surface);
+  background-color: var(--color-espresso-surface);
+  background-image: var(--texture-grain);
+  background-blend-mode: overlay;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sticker);
   overflow: hidden;
@@ -22,6 +24,28 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  /* The finished print "develops in" — pops up from slightly small
+     and dim, echoing the DevelopingOverlay screen it just came from */
+  animation: printReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes printReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-result-frame img {
+    animation: none;
+  }
 }
 
 .photo-result-actions {
@@ -31,11 +55,25 @@
 }
 
 .photo-result-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-pill);
   font-weight: 700;
   background: var(--color-surface-alt);
   color: var(--color-espresso);
+  box-shadow: 0 2px 8px rgba(43, 27, 18, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.photo-result-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 27, 18, 0.18);
+}
+
+.photo-result-button:active {
+  transform: scale(0.96);
 }
 
 .photo-result-button.primary {
@@ -46,12 +84,24 @@
 .photo-result-nav {
   display: flex;
   justify-content: center;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   padding-bottom: var(--space-sm);
 }
 
 .photo-result-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   color: var(--color-espresso-soft);
-  font-size: 0.85rem;
-  text-decoration: underline;
+  font-size: 0.7rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.photo-result-nav button:hover {
+  color: var(--color-espresso);
+  background: var(--color-surface-alt);
+  transform: translateY(-1px);
 }

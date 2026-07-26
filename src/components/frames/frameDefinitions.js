@@ -32,7 +32,7 @@ const FRAME_CONFIG = {
     // cuts between them, so shots stay flush inside the sprocket border.
   },
   polaroid: {
-    border: 15,
+    border: 60,
     background: '#faf3e3',
     bottomBarRatio: 0.18,
     captionColor: '#2b1b12',
@@ -41,7 +41,7 @@ const FRAME_CONFIG = {
     gapColor: '#faf3e3',
   },
   black: {
-    border: 15,
+    border: 60,
     background: '#000000',
     bottomBarRatio: 0.18,
     captionColor: '#ffffff',

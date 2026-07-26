@@ -21,7 +21,10 @@ function CaptureModeToggle({ captureMode, onChange }) {
           className={`capture-mode-card ${captureMode === id ? 'active' : ''}`}
           onClick={() => onChange(id)}
         >
-          <Icon size={32} strokeWidth={1.5} />
+          {captureMode === id && <span className="capture-mode-card-stamp" aria-hidden="true">✓</span>}
+          <span className="capture-mode-card-icon">
+            <Icon size={32} strokeWidth={1.5} />
+          </span>
           <span className="capture-mode-card-label">{label}</span>
           <span className="capture-mode-card-description">{description}</span>
         </button>

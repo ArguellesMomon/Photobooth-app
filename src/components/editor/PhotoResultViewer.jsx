@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Pencil, RotateCcw, Images, Share, Download } from 'lucide-react';
 import './PhotoResultViewer.css';
 
 /**
@@ -43,6 +44,7 @@ function PhotoResultViewer({ blob, captureMode, onEditAgain, onRetake, onViewGal
       <div className="photo-result-frame film-edge">
         {previewUrl && (
           <img
+            key={previewUrl}
             src={previewUrl}
             alt={`Your finished ${captureMode === 'strip' ? 'photo strip' : 'photo'}`}
           />
@@ -51,19 +53,30 @@ function PhotoResultViewer({ blob, captureMode, onEditAgain, onRetake, onViewGal
 
       <div className="photo-result-actions">
         <button className="photo-result-button primary" onClick={handleDownload}>
+          <Download size={16} strokeWidth={2.25} />
           Download
         </button>
         {canShare && (
           <button className="photo-result-button" onClick={handleShare}>
-            ↗ Share
+            <Share size={16} strokeWidth={2.25} />
+            Share
           </button>
         )}
       </div>
 
       <div className="photo-result-nav">
-        <button onClick={onEditAgain}>Edit Again</button>
-        <button onClick={onRetake}>Retake</button>
-        <button onClick={onViewGallery}>View Gallery</button>
+        <button onClick={onEditAgain}>
+          <Pencil size={16} strokeWidth={2} />
+          Edit Again
+        </button>
+        <button onClick={onRetake}>
+          <RotateCcw size={16} strokeWidth={2} />
+          Retake
+        </button>
+        <button onClick={onViewGallery}>
+          <Images size={16} strokeWidth={2} />
+          View Gallery
+        </button>
       </div>
     </div>
   );

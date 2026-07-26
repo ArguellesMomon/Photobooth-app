@@ -1,14 +1,48 @@
 .empty-state {
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+
+  /* Faint corkboard behind the note card, matching the grid it
+     replaces, so the empty screen still reads as the same place */
+  background-color: var(--color-surface-alt);
+  background-image: var(--texture-grain);
+  background-blend-mode: multiply;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 3px 10px rgba(43, 27, 18, 0.14);
+}
+
+.empty-state-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 6px;
   text-align: center;
+  max-width: 240px;
   color: var(--color-espresso-soft);
-  padding: var(--space-xl) var(--space-lg);
+  background: var(--color-surface);
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-photo-rest);
+  transform: rotate(-1.5deg);
   animation: emptyStateEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.empty-state-pushpin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 45%),
+    var(--color-rust);
+  box-shadow: 0 2px 3px rgba(43, 27, 18, 0.45);
 }
 
 .empty-state-icon {
@@ -24,13 +58,12 @@
   box-shadow: inset 0 2px 6px rgba(43, 27, 18, 0.08);
 }
 
-.empty-state h3 {
+.empty-state-card h3 {
   color: var(--color-espresso);
   font-size: 1.2rem;
 }
 
-.empty-state p {
-  max-width: 220px;
+.empty-state-card p {
   line-height: 1.5;
   font-size: 0.92rem;
 }
@@ -63,10 +96,10 @@
 @keyframes emptyStateEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: rotate(-1.5deg) translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotate(-1.5deg) translateY(0);
   }
 }

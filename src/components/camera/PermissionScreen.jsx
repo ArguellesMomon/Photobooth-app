@@ -26,7 +26,11 @@ function PermissionScreen({ onAllow, isLoading, error, onUploadFallback }) {
 
   return (
     <div className="permission-screen film-edge">
-      <div className="permission-icon">📷</div>
+      <div className={`permission-icon ${!error ? 'ready' : ''}`} aria-hidden="true">
+        <span className="permission-icon-lens">
+          <span className="permission-icon-lens-inner" />
+        </span>
+      </div>
 
       {!error && (
         <>

@@ -4,8 +4,16 @@
   padding: 10px var(--space-sm);
   flex-wrap: wrap;
   align-items: center;
-  background: rgba(255, 255, 255, 0.4);
+
+  /* Raised "shelf" strip — a deeper parchment tone with a blended
+     grain layer and a recessed inner shadow, so the filter chips
+     read as sitting on their own textured rail rather than a flat
+     translucent wash. */
+  background-color: var(--color-surface-alt);
+  background-image: var(--texture-grain);
+  background-blend-mode: multiply;
   border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 3px rgba(43, 27, 18, 0.12), 0 1px 0 rgba(255, 255, 255, 0.4);
   margin-bottom: var(--space-xs);
 }
 

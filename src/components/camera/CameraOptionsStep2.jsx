@@ -1,5 +1,6 @@
 import RatioSelector from './RatioSelector';
 import WizardProgress from './WizardProgress';
+import OptionsPreviewCard from './OptionsPreviewCard';
 import { RATIOS_BY_MODE } from '../../utils/canvasHelpers';
 import './CameraOptionsStep.css';
 
@@ -12,11 +13,13 @@ function CameraOptionsStep2({ captureMode, ratio, onChangeRatio, onPrevious, onN
   return (
     <div className="camera-options-screen">
       <WizardProgress currentStep={2} totalSteps={3} />
-      <h2 className="camera-options-title">Pick Your Style</h2>
+      <h2 className="camera-options-title">Pick Your Shape</h2>
       <p className="camera-options-step-label">Step 2 — Shape</p>
       <p className="camera-options-hint">
         {captureMode === 'strip' ? 'Pick 3 or 4 shots' : 'Pick a shape'}
       </p>
+
+      <OptionsPreviewCard captureMode={captureMode} ratio={ratio} />
 
       <div className="camera-options-section">
         <RatioSelector

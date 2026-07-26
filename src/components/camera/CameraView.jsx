@@ -26,6 +26,13 @@ function CameraView({ stream, isMirrored, videoRef: externalRef }) {
         muted
         className={isMirrored ? 'mirrored' : ''}
       />
+      {/* Viewfinder corner brackets — purely decorative, echoes a
+          camera's autofocus frame so the preview feels like looking
+          through a viewfinder rather than a plain video tile */}
+      <span className="camera-view-bracket top-left" aria-hidden="true" />
+      <span className="camera-view-bracket top-right" aria-hidden="true" />
+      <span className="camera-view-bracket bottom-left" aria-hidden="true" />
+      <span className="camera-view-bracket bottom-right" aria-hidden="true" />
     </div>
   );
 }

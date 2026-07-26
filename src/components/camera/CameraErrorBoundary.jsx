@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { CameraOff } from 'lucide-react';
 import './CameraErrorBoundary.css';
 
 /**
@@ -29,6 +30,7 @@ class CameraErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="camera-error-fallback">
+          <CameraOff size={32} strokeWidth={1.5} />
           <p>Something went wrong with the camera.</p>
           <button onClick={this.handleRetry}>Try Again</button>
         </div>

@@ -49,8 +49,21 @@
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sticker);
+  box-shadow: var(--shadow-photo-rest);
+  transform: rotate(var(--thumb-tilt, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.strip-review-thumb:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: var(--shadow-photo-lift);
+  z-index: 1;
+}
+
+/* Small alternating tilt so the reviewed shots look like prints laid
+   out on a table rather than a rigid grid */
+.strip-review-thumbs .strip-review-thumb:nth-child(odd) { --thumb-tilt: -2deg; }
+.strip-review-thumbs .strip-review-thumb:nth-child(even) { --thumb-tilt: 2deg; }
 
 .strip-review-thumb img {
   width: 100%;
@@ -68,6 +81,11 @@
   font-size: 0.7rem;
   font-weight: 700;
   box-shadow: var(--shadow-sticker);
+  transition: transform 0.15s ease;
+}
+
+.strip-review-thumb button:hover {
+  transform: scale(1.05);
 }
 
 .strip-review-continue {
@@ -79,4 +97,14 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-sticker);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.strip-review-continue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 27, 18, 0.24);
+}
+
+.strip-review-continue:active {
+  transform: scale(0.97);
 }
