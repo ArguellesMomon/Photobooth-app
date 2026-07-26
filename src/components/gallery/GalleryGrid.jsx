@@ -5,7 +5,7 @@ import './GalleryGrid.css';
  * GalleryGrid
  * Responsive grid of saved strips/photos.
  */
-function GalleryGrid({ items, selectedIds, isSelectMode, onToggleSelect, onTogglePin, onDelete, onOpen }) {
+function GalleryGrid({ items, selectedIds, isSelectMode, onToggleSelect, onOpen }) {
   return (
     <div className="gallery-grid">
       {items.map((item) => (
@@ -15,8 +15,6 @@ function GalleryGrid({ items, selectedIds, isSelectMode, onToggleSelect, onToggl
           isSelected={selectedIds.includes(item.id)}
           isSelectMode={isSelectMode}
           onToggleSelect={onToggleSelect}
-          onTogglePin={onTogglePin}
-          onDelete={onDelete}
           onOpen={onOpen}
         />
       ))}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pin, PinOff, Trash2, Check } from 'lucide-react';
+import { Pin, Check } from 'lucide-react';
 import './GalleryItem.css';
 
 // Formats a stored timestamp the way a handwritten polaroid caption
@@ -18,7 +18,7 @@ function formatCaptionDate(timestamp) {
  * capture mode + date. Creates a temporary object URL from the
  * stored Blob and revokes it on unmount to avoid memory leaks.
  */
-function GalleryItem({ item, isSelected, isSelectMode, onToggleSelect, onTogglePin, onDelete, onOpen }) {
+function GalleryItem({ item, isSelected, isSelectMode, onToggleSelect, onOpen }) {
   const [imageUrl, setImageUrl] = useState(null);
 
   useEffect(() => {
@@ -45,8 +45,6 @@ function GalleryItem({ item, isSelected, isSelectMode, onToggleSelect, onToggleP
 
       <button className="gallery-item-image-button" onClick={handleClick}>
         <img src={imageUrl} alt={`${item.captureMode} photo from gallery`} />
-        {/* Bottom scrim keeps the pin/delete buttons legible over any photo */}
-        <span className="gallery-item-scrim" aria-hidden="true" />
         {item.pinned && (
           <span className="gallery-item-favorite">
             <Pin size={12} strokeWidth={2.25} fill="currentColor" />
@@ -59,16 +57,6 @@ function GalleryItem({ item, isSelected, isSelectMode, onToggleSelect, onToggleP
         )}
       </button>
 
-      {!isSelectMode && (
-        <div className="gallery-item-actions">
-          <button onClick={() => onTogglePin(item.id)} aria-label={item.pinned ? 'Unpin' : 'Pin'}>
-            {item.pinned ? <PinOff size={16} strokeWidth={2} /> : <Pin size={16} strokeWidth={2} />}
-          </button>
-          <button onClick={() => onDelete(item.id)} aria-label="Delete" className="gallery-item-delete">
-            <Trash2 size={16} strokeWidth={2} />
-          </button>
-        </div>
-      )}
 
       {/* Caption strip — the white margin a real polaroid leaves along
           the bottom, holding the capture mode + date like a note */}

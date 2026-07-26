@@ -38,7 +38,23 @@ export function useCamera() {
 
     try {
       const mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: mode },
+        video: {
+          facingMode: mode,
+          // No hard width/height requirement (some devices/cameras would
+          // fail to satisfy an exact size) — "ideal" asks for the best
+          // the device can give without ever rejecting the request.
+          // Most modern phone cameras support at least 1080p, many
+          // support 4K on the rear camera. Without this, browsers
+          // commonly default to something as low as 640x480, which is
+          // the single biggest cause of a blurry-looking capture.
+          width: { ideal: 3840 },
+          height: { ideal: 2160 },
+          // Keeps the camera continuously refocusing rather than
+          // locking focus on whatever was in frame at the first tick —
+          // only takes effect on devices/browsers that support it
+          // (mainly Android Chrome); ignored elsewhere, not required.
+          advanced: [{ focusMode: 'continuous' }],
+        },
         audio: false,
       });
       streamRef.current = mediaStream;
@@ -52,6 +68,18 @@ export function useCamera() {
       const videoTrack = mediaStream.getVideoTracks()[0];
       const capabilities = videoTrack?.getCapabilities?.() || {};
       setIsTorchSupported(!!capabilities.torch);
+
+      // Belt-and-suspenders: some browsers only honor focusMode via an
+      // explicit applyConstraints call on the live track rather than
+      // inside the initial getUserMedia request. Silently does nothing
+      // if unsupported.
+      if (capabilities.focusMode?.includes?.('continuous')) {
+        try {
+          await videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        } catch {
+          // Not fatal — the camera just uses its default focus behavior.
+        }
+      }
     } catch (err) {
       // NotAllowedError = user denied permission
       // NotFoundError = no camera on this device

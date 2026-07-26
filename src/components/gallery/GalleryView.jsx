@@ -36,14 +36,6 @@ function GalleryView({ onBack, onTakePhoto }) {
     return () => URL.revokeObjectURL(url);
   }, [openedItem]);
 
-  const handleDelete = (id) => {
-    gallery.deleteStrip(id);
-    showToast('Photo deleted', {
-      actionLabel: 'Undo',
-      onAction: () => gallery.undoDelete(id),
-    });
-  };
-
   const handleBatchDelete = () => {
     const count = gallery.selectedIds.length;
     gallery.batchDelete();
@@ -106,8 +98,6 @@ function GalleryView({ onBack, onTakePhoto }) {
           selectedIds={gallery.selectedIds}
           isSelectMode={isSelectMode}
           onToggleSelect={gallery.toggleSelect}
-          onTogglePin={gallery.togglePin}
-          onDelete={handleDelete}
           onOpen={setOpenedItem}
         />
       )}

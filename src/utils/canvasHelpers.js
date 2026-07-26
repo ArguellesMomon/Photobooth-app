@@ -1,12 +1,28 @@
 import { getFilterById } from './filterDefinitions';
 import { applyCssFilterToImageData } from './pixelFilters';
 
-/** Output pixel dimensions for a single photo cell, per ratio. */
+/** Output pixel dimensions for a single photo cell, per ratio.
+ *
+ * These are set as high as they safely can be — the real ceiling here
+ * isn't storage (that's a separate, deliberately generous cap in
+ * useImageCompression.js), it's that many mobile browsers refuse to
+ * render a <canvas> past roughly 4096px on a side (or ~16.7 megapixels
+ * total) and will silently produce a blank image past that, rather
+ * than erroring. `applyFrame` adds a border (and sometimes a caption
+ * bar sized as a % of height) on top of these numbers, and a strip
+ * stacks 3-4 shots into ONE tall canvas before that — so the true
+ * worst case to check against that ceiling is a 4-shot strip with the
+ * biggest-border frame (Black/Polaroid: 60px border + 18% bottom bar),
+ * not a single photo. At the numbers below, that worst case lands
+ * around 1120x3702px (~4.1MP) — comfortably under the ceiling. Single
+ * square/portrait photos have no stacking, so they land even further
+ * from it (~3120x3660, ~11.4MP) despite their larger base size.
+ */
 export const RATIOS = {
-  strip3: { id: 'strip3', label: '3 Strip Photo', width: 600, height: 450, shotCount: 3 },
-  strip4: { id: 'strip4', label: '4 Strip Photo', width: 600, height: 450, shotCount: 4 },
-  square: { id: 'square', label: 'Square', width: 900, height: 900 },
-  portrait: { id: 'portrait', label: 'Portrait', width: 900, height: 1125 },
+  strip3: { id: 'strip3', label: '3 Strip Photo', width: 1000, height: 750, shotCount: 3 },
+  strip4: { id: 'strip4', label: '4 Strip Photo', width: 1000, height: 750, shotCount: 4 },
+  square: { id: 'square', label: 'Square', width: 3000, height: 3000 },
+  portrait: { id: 'portrait', label: 'Portrait', width: 2400, height: 3000 },
 };
 
 /**
@@ -39,6 +55,13 @@ function drawCover(ctx, source, sourceWidth, sourceHeight, targetWidth, targetHe
     sx = 0;
     sy = (sourceHeight - sh) / 2;
   }
+
+  // Browsers default new canvases to LOW/MEDIUM smoothing quality —
+  // fine for 1:1 copies, but this draw is a crop-and-scale, and low
+  // quality here is a real, visible source of blur/softness on its
+  // own, independent of the source or output resolution.
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   if (mirror) {
     ctx.translate(targetWidth, 0);
@@ -164,6 +187,8 @@ export function createThumbnailDataUrl(sourceCanvas, size = 100) {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   const side = Math.min(sourceCanvas.width, sourceCanvas.height);
   const sx = (sourceCanvas.width - side) / 2;

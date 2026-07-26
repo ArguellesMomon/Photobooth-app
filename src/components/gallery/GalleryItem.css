@@ -66,17 +66,6 @@
   transform: scale(1.05);
 }
 
-/* Bottom scrim so the overlaid pin/delete buttons stay legible over any photo */
-.gallery-item-scrim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 46%;
-  background: linear-gradient(to top, rgba(20, 12, 7, 0.55), transparent);
-  pointer-events: none;
-}
-
 .gallery-item-favorite {
   position: absolute;
   top: 6px;
@@ -113,47 +102,6 @@
   border-color: var(--color-amber);
   color: var(--color-espresso);
   transform: scale(1.08);
-}
-
-/* Pin/delete float directly on the photo, bottom corners, so every
-   card stays a clean print with actions only a tap away — always
-   visible (not hover-gated), since this is a phone-first app. */
-.gallery-item-actions {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 44px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.gallery-item-actions button {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(250, 243, 227, 0.9);
-  color: var(--color-espresso);
-  box-shadow: 0 2px 6px rgba(43, 27, 18, 0.25);
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.gallery-item-actions button:hover {
-  transform: scale(1.08);
-}
-
-.gallery-item-actions button:active {
-  transform: scale(0.9);
-}
-
-.gallery-item-actions .gallery-item-delete:hover,
-.gallery-item-actions .gallery-item-delete:active {
-  background: var(--color-accent-danger);
-  color: var(--color-surface);
 }
 
 /* Caption strip — mode + date in the typewriter font, like a note
