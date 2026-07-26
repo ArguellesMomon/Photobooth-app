@@ -13,11 +13,9 @@ const TABS = [
 
 /**
  * EditorToolbar
- * Tabbed bottom sheet holding the three editing tools. Only one panel
- * shows at a time (progressive disclosure) so the editor doesn't feel
- * cluttered. `photoThumbnail` feeds real-photo filter swatches;
- * `stickerCount`/`onClearStickers` power the sticker tray's Clear All;
- * `onResetAll` reverts every edit back to defaults in one tap.
+ * Compact bottom sheet for editing tools.
+ * Only one panel shows at a time, and each panel is designed to stay
+ * short enough on mobile so the photo preview remains large.
  */
 function EditorToolbar({
   filterId, onSelectFilter, photoThumbnail,
@@ -31,10 +29,11 @@ function EditorToolbar({
   return (
     <div className="editor-toolbar film-edge">
       <div className="editor-tabs-row">
-        <div className="editor-tabs" role="tablist">
+        <div className="editor-tabs" role="tablist" aria-label="Editor tools">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
+              type="button"
               role="tab"
               aria-selected={activeTab === id}
               className={activeTab === id ? 'active' : ''}
@@ -47,8 +46,14 @@ function EditorToolbar({
             </button>
           ))}
         </div>
+
         {hasEdits && (
-          <button className="editor-reset-button" onClick={onResetAll} aria-label="Reset all edits">
+          <button
+            type="button"
+            className="editor-reset-button"
+            onClick={onResetAll}
+            aria-label="Reset all edits"
+          >
             <RotateCcw size={15} strokeWidth={2.25} />
           </button>
         )}
@@ -56,11 +61,21 @@ function EditorToolbar({
 
       <div className="editor-panel">
         {activeTab === 'filters' && (
-          <FilterPicker activeFilterId={filterId} onSelectFilter={onSelectFilter} photoThumbnail={photoThumbnail} />
+          <FilterPicker
+            activeFilterId={filterId}
+            onSelectFilter={onSelectFilter}
+            photoThumbnail={photoThumbnail}
+          />
         )}
+
         {activeTab === 'stickers' && (
-          <StickerPicker onAddSticker={onAddSticker} placedCount={stickerCount} onClearAll={onClearStickers} />
+          <StickerPicker
+            onAddSticker={onAddSticker}
+            placedCount={stickerCount}
+            onClearAll={onClearStickers}
+          />
         )}
+
         {activeTab === 'frame' && (
           <FramePicker
             activeFrameId={frameId}
@@ -75,7 +90,7 @@ function EditorToolbar({
 
       {saveError && <p className="editor-save-error">{saveError}</p>}
 
-      <button className="editor-done-button" onClick={onFinalize}>
+      <button type="button" className="editor-done-button" onClick={onFinalize}>
         <Check size={18} strokeWidth={2.5} />
         Done
       </button>

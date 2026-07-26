@@ -6,6 +6,9 @@
   box-shadow: var(--shadow-sheet);
   margin-top: var(--space-sm);
   padding: 0 0 var(--space-md);
+  max-height: 34dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 .editor-tabs-row {
@@ -13,6 +16,7 @@
   align-items: center;
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md) var(--space-xs);
+  flex-shrink: 0;
 }
 
 .editor-tabs {
@@ -52,8 +56,6 @@
   to { transform: scale(1); }
 }
 
-/* Reset-all — only appears once something has actually been edited,
-   so it doesn't clutter the toolbar on a fresh untouched photo */
 .editor-reset-button {
   flex-shrink: 0;
   display: flex;
@@ -78,7 +80,9 @@
 }
 
 .editor-panel {
-  min-height: 100px;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .editor-save-error {
@@ -86,6 +90,7 @@
   font-size: 0.8rem;
   text-align: center;
   padding: 0 var(--space-md);
+  flex-shrink: 0;
 }
 
 .editor-done-button {
@@ -103,6 +108,7 @@
   box-shadow: var(--shadow-sticker);
   transition: transform 0.15s ease;
   animation: breathe-glow 2.6s ease-out infinite;
+  flex-shrink: 0;
 }
 
 .editor-done-button:hover {

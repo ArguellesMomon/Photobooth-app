@@ -10,7 +10,7 @@ const FRAME_GROUPS = [
   },
   {
     title: 'Signature',
-    frames: ['momento', 'ribbon', 'hearts'],
+    frames: ['momento', 'momentoBlack', 'ribbon', 'hearts'],
   },
   {
     title: 'Decorative',
@@ -22,15 +22,14 @@ const FRAME_GROUPS = [
   },
 ];
 
-// Frames that should never show a caption, even if customText exists.
 const FRAMES_WITHOUT_CAPTION = new Set(['none', 'film', 'cream', 'hearts']);
 
-// Frames that accept typed caption/banner text.
 const FRAMES_WITH_CAPTION = new Set([
   'color',
   'polaroid',
   'black',
   'momento',
+  'momentoBlack',
   'ribbon',
   'postcard',
   'scrapbook',
