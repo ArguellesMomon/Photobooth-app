@@ -109,7 +109,7 @@ const FRAME_CONFIG = {
       background: '#b5791f',
       textColor: '#faf3e3',
       font: "'Abril Fatface', serif",
-      fontSize: 120,
+      fontSize: 42,
       defaultText: 'PHOTO BOOTH',
     },
   },
