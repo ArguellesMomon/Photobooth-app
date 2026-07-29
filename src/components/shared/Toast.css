@@ -2,7 +2,7 @@
   position: absolute;
   bottom: calc(var(--bottom-nav-height) + var(--space-md));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(0);
   background: var(--color-espresso);
   color: var(--color-surface);
   padding: var(--space-sm) var(--space-md);
@@ -13,9 +13,53 @@
   font-size: 0.85rem;
   box-shadow: var(--shadow-sticker);
   z-index: 20;
+  animation: toastEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-leaving {
+  animation: toastExit 0.2s ease-in forwards;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes toastExit {
+  from {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+.toast-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--color-amber);
+}
+
+.toast-message {
+  flex: 1;
 }
 
 .toast-action {
   color: var(--color-amber);
   font-weight: 700;
+  flex-shrink: 0;
 }

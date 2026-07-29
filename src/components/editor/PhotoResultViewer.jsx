@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pencil, RotateCcw, Images, Share, Download } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import './PhotoResultViewer.css';
 
 /**
@@ -18,6 +19,23 @@ function PhotoResultViewer({ blob, captureMode, onEditAgain, onRetake, onViewGal
     setPreviewUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [blob]);
+
+  // A small celebratory burst the moment a finished photo lands here —
+  // in the app's own warm palette rather than generic rainbow confetti.
+  // Skipped for anyone who prefers reduced motion.
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    confetti({
+      particleCount: 90,
+      spread: 70,
+      startVelocity: 32,
+      origin: { y: 0.3 },
+      colors: ['#b5791f', '#d9963c', '#f2e4c9', '#9c3b2e'],
+      scalar: 0.9,
+    });
+  }, []);
 
   const handleDownload = () => {
     const url = URL.createObjectURL(blob);

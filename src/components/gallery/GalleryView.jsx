@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ListChecks, X, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, ListChecks, X, AlertTriangle, Pin, PinOff, Trash2 } from 'lucide-react';
 import { useGallery } from '../../hooks/useGallery';
 import { useToast } from '../../hooks/useToast';
 import GalleryGrid from './GalleryGrid';
@@ -14,11 +14,13 @@ import './GalleryView.css';
  * GalleryView
  * Container for the whole Gallery tab: loads strips via useGallery,
  * renders filters/sort, the grid, multi-select batch actions, and a
- * full-size preview modal when a photo is tapped.
+ * full-size preview modal when a photo is tapped. Pin/delete for a
+ * single photo live in that preview modal rather than on each grid
+ * card, keeping the grid uncluttered while still reachable in one tap.
  */
 function GalleryView({ onBack, onTakePhoto }) {
   const gallery = useGallery();
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, isLeaving, showToast, dismissToast } = useToast();
   const [isSelectMode, setIsSelectMode] = useState(false);
   const [openedItem, setOpenedItem] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -36,11 +38,28 @@ function GalleryView({ onBack, onTakePhoto }) {
     return () => URL.revokeObjectURL(url);
   }, [openedItem]);
 
+  const handleTogglePinInModal = () => {
+    gallery.togglePin(openedItem.id);
+    // Keep the modal's own pinned-state in sync immediately, rather
+    // than waiting for the next gallery reload to flip the icon.
+    setOpenedItem((prev) => (prev ? { ...prev, pinned: !prev.pinned } : prev));
+  };
+
+  const handleDeleteFromModal = () => {
+    gallery.deleteStrip(openedItem.id);
+    setOpenedItem(null);
+    showToast('Photo deleted', {
+      actionLabel: 'Undo',
+      onAction: () => gallery.undoDelete(openedItem.id),
+      icon: Trash2,
+    });
+  };
+
   const handleBatchDelete = () => {
     const count = gallery.selectedIds.length;
     gallery.batchDelete();
     setIsSelectMode(false);
-    showToast(`${count} photos deleted`);
+    showToast(`${count} photos deleted`, { icon: Trash2 });
   };
 
   if (gallery.dbError) {
@@ -126,9 +145,21 @@ function GalleryView({ onBack, onTakePhoto }) {
             <span className="gallery-preview-sprockets" aria-hidden="true" />
           </div>
         )}
+        {openedItem && (
+          <div className="gallery-preview-actions">
+            <button onClick={handleTogglePinInModal}>
+              {openedItem.pinned ? <PinOff size={16} strokeWidth={2.25} /> : <Pin size={16} strokeWidth={2.25} />}
+              {openedItem.pinned ? 'Unpin' : 'Pin'}
+            </button>
+            <button className="gallery-preview-delete" onClick={handleDeleteFromModal}>
+              <Trash2 size={16} strokeWidth={2.25} />
+              Delete
+            </button>
+          </div>
+        )}
       </Modal>
 
-      <Toast toast={toast} onDismiss={dismissToast} />
+      <Toast toast={toast} isLeaving={isLeaving} onDismiss={dismissToast} />
     </div>
   );
 }

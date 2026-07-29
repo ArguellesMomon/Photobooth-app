@@ -121,6 +121,47 @@
   user-select:none;
 }
 
+/* When a strip shows a real photo it renders as a <button> instead of
+   a <div> — reset it back to looking identical to the decorative
+   version, just tappable. */
+button.hub-strip{
+
+  appearance:none;
+  border:none;
+  background:none;
+  padding:0;
+  font:inherit;
+  text-align:inherit;
+}
+
+.hub-strip--interactive{
+
+  pointer-events:auto;
+  cursor:pointer;
+}
+
+/* Deliberately not a transform-based hover — hub-strip-left/right
+   already run an infinite translateY float animation on transform,
+   and a competing hover transform would fight it every frame. */
+.hub-strip--interactive:hover{
+
+  filter:brightness(1.08);
+}
+
+.hub-strip--interactive:active{
+
+  filter:brightness(0.92);
+}
+
+.hub-strip--interactive:focus-visible{
+
+  outline:none;
+
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.8),
+    0 0 0 6px rgba(165,109,69,.4);
+}
+
 /* masking tape */
 
 .hub-strip::before{
@@ -422,6 +463,23 @@
 
   gap: 14px;
 
+}
+
+.hub-gallery-stat{
+
+  margin:2px 0 0;
+
+  font-family:var(--font-mono);
+
+  font-size:.72rem;
+
+  letter-spacing:.04em;
+
+  color:var(--color-espresso-soft);
+
+  opacity:.75;
+
+  animation:fadeUp .55s ease .6s both;
 }
 
 /* ==========================================================

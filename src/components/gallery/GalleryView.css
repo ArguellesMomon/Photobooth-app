@@ -134,6 +134,44 @@
   border-radius: var(--radius-sm);
 }
 
+/* Pin/Delete for the single photo currently open in preview — this is
+   the one place those actions live, since the grid cards themselves
+   stay uncluttered (multi-select covers the batch case). */
+.gallery-preview-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.gallery-preview-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--color-surface-alt);
+  color: var(--color-espresso);
+  box-shadow: 0 2px 8px rgba(43, 27, 18, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gallery-preview-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 27, 18, 0.22);
+}
+
+.gallery-preview-actions button:active {
+  transform: scale(0.96);
+}
+
+.gallery-preview-actions .gallery-preview-delete {
+  background: var(--color-accent-danger);
+  color: var(--color-surface);
+}
+
 .gallery-error {
   flex: 1;
   display: flex;

@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { captureVideoFrame } from '../utils/canvasHelpers';
+import { playShutterSound, playCountdownBeep, vibrate } from '../utils/sound';
 
 const DEFAULT_STRIP_SHOT_COUNT = 3;
 const FLASH_DURATION_MS = 500; // shutter-blade click, plays on every capture
@@ -63,8 +64,11 @@ export function useCaptureFlow({
     const canvas = captureVideoFrame(videoRef.current, ratio, isMirrored);
     const retakeIndex = retakeIndexRef.current;
 
-    // Shutter-blade click animation plays on every capture, flash or not.
+    // Shutter-blade click animation plays on every capture, flash or not —
+    // paired with the actual shutter sound/haptic buzz at the same instant.
     setJustCaptured(true);
+    playShutterSound();
+    vibrate(40);
     clearTimeout(flashTimerRef.current);
     flashTimerRef.current = setTimeout(() => setJustCaptured(false), FLASH_DURATION_MS);
 
@@ -99,6 +103,7 @@ export function useCaptureFlow({
     if (timerDuration > 0) {
       let remaining = timerDuration;
       setCountdownValue(remaining);
+      playCountdownBeep();
       countdownTimerRef.current = setInterval(() => {
         remaining -= 1;
         if (remaining <= 0) {
@@ -107,6 +112,7 @@ export function useCaptureFlow({
           captureNow();
         } else {
           setCountdownValue(remaining);
+          playCountdownBeep();
         }
       }, 1000);
     } else {

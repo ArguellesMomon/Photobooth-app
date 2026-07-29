@@ -1,6 +1,8 @@
 import { Camera, Images } from 'lucide-react';
+import { useGallery } from '../../hooks/useGallery';
 import stripA from '../../assets/placeholder-strip-a.png';
 import stripB from '../../assets/placeholder-strip-b.png';
+import HubPhotoStrip from './HubPhotoStrip';
 import './HubScreen.css';
 
 /**
@@ -9,18 +11,29 @@ import './HubScreen.css';
  */
 
 function HubScreen({ onSelectCamera, onSelectGallery }) {
+  // items is already newest-first by default sort order, so the first
+  // two are exactly the two most recent saves.
+  const { items, allCount } = useGallery();
+  const [recentLeft, recentRight] = items;
+
   return (
     <section className="hub-screen">
 
-      {/* Decorative Background */}
-      <div className="hub-backdrop" aria-hidden="true">
-        <div className="hub-strip hub-strip-left">
-          <img src={stripA} alt="" />
-        </div>
+      {/* Decorative Background — real recent photos when there are any */}
+      <div className="hub-backdrop">
+        <HubPhotoStrip
+          item={recentLeft}
+          fallbackSrc={stripA}
+          className="hub-strip-left"
+          onOpenGallery={onSelectGallery}
+        />
 
-        <div className="hub-strip hub-strip-right">
-          <img src={stripB} alt="" />
-        </div>
+        <HubPhotoStrip
+          item={recentRight}
+          fallbackSrc={stripB}
+          className="hub-strip-right"
+          onOpenGallery={onSelectGallery}
+        />
       </div>
 
       {/* Main Content */}
@@ -73,6 +86,12 @@ function HubScreen({ onSelectCamera, onSelectGallery }) {
               View Gallery
             </span>
           </button>
+
+          {allCount > 0 && (
+            <p className="hub-gallery-stat">
+              {allCount} {allCount === 1 ? 'photo' : 'photos'} saved
+            </p>
+          )}
 
         </div>
 
