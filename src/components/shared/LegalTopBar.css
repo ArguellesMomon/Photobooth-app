@@ -1,0 +1,99 @@
+/* ==========================================================
+   LEGAL TOP BAR
+   Shared back-navigation header for About / Terms screens.
+========================================================== */
+
+.legal-top-bar {
+  position: relative;
+  z-index: 3;
+
+  flex-shrink: 0;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-sm);
+
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  padding-top: calc(var(--space-md) + env(safe-area-inset-top, 0px));
+}
+
+.legal-back-button {
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 7px var(--space-sm) 7px 10px;
+
+  border-radius: var(--radius-pill);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+
+  background: var(--color-surface);
+
+  box-shadow: 0 2px 8px rgba(43, 27, 18, 0.08);
+
+  flex-shrink: 0;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.legal-back-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(43, 27, 18, 0.14);
+}
+
+.legal-back-button:active {
+  transform: scale(0.96);
+}
+
+.legal-back-button:focus-visible {
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.8),
+    0 0 0 6px rgba(165, 109, 69, 0.4);
+}
+
+.legal-top-bar-title {
+  grid-column: 2;
+
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+
+  color: var(--color-espresso);
+
+  white-space: nowrap;
+}
+
+.legal-top-bar-spacer {
+  justify-self: end;
+
+  width: 54px;
+}
+
+@media (max-width: 360px) {
+  .legal-top-bar-title {
+    font-size: 0.92rem;
+  }
+
+  .legal-top-bar-spacer {
+    width: 40px;
+  }
+}

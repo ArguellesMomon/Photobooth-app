@@ -4,6 +4,8 @@ import LandingScreen from './components/landing/LandingScreen';
 import HubScreen from './components/hub/HubScreen';
 import CameraFlow from './components/camera/CameraFlow';
 import GalleryView from './components/gallery/GalleryView';
+import AboutScreen from './components/about/AboutScreen';
+import TermsScreen from './components/legal/TermsScreen';
 import './App.css';
 
 /**
@@ -13,7 +15,9 @@ import './App.css';
  *    ↓
  * Hub
  * ├── Camera
- * └── Gallery
+ * ├── Gallery
+ * ├── About
+ * └── Terms & Conditions
  */
 
 function App() {
@@ -36,6 +40,29 @@ function App() {
       <HubScreen
         onSelectCamera={() => setScreen('camera')}
         onSelectGallery={() => setScreen('gallery')}
+        onSelectAbout={() => setScreen('about')}
+        onSelectTerms={() => setScreen('terms')}
+      />
+    );
+  }
+
+  // About and Terms get the same full-viewport treatment as Hub — they
+  // manage their own back navigation and scroll region rather than
+  // sitting inside the header-and-max-width-boxed app-content area.
+  if (screen === 'about') {
+    return (
+      <AboutScreen
+        onBack={() => setScreen('hub')}
+        onSelectTerms={() => setScreen('terms')}
+      />
+    );
+  }
+
+  if (screen === 'terms') {
+    return (
+      <TermsScreen
+        onBack={() => setScreen('hub')}
+        onSelectAbout={() => setScreen('about')}
       />
     );
   }

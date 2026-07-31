@@ -1,0 +1,488 @@
+/* ==========================================================
+   ABOUT SCREEN
+   Full-viewport informational screen, same tier as Hub/Landing.
+========================================================== */
+
+.about-screen {
+  position: relative;
+
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-cream);
+
+  animation: screenFadeIn .45s ease-out;
+}
+
+/* subtle paper grain across the whole screen */
+
+.about-grain {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: .35;
+
+  background-image: var(--texture-grain);
+
+  mix-blend-mode: multiply;
+
+  z-index: 0;
+}
+
+@keyframes screenFadeIn {
+
+  from {
+
+    opacity: 0;
+  }
+
+  to {
+
+    opacity: 1;
+  }
+
+}
+
+/* ==========================================================
+   CARD WRAPPER
+   Fills the screen edge-to-edge on phones; becomes a bounded,
+   elevated card at the tablet/desktop breakpoint further down.
+   ========================================================== */
+
+.about-card {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  width: 100%;
+}
+
+/* ==========================================================
+   SCROLL REGION
+   ========================================================== */
+
+.about-scroll {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+
+  padding:
+    0
+    var(--space-lg)
+    calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.about-avatar {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  margin-bottom: var(--space-md);
+
+  border-radius: 50%;
+
+  color: var(--color-surface);
+
+  background: var(--gradient-sunburst);
+
+  box-shadow:
+    0 10px 22px rgba(43, 27, 18, .22),
+    0 0 0 6px rgba(255, 255, 255, .5);
+
+  animation: avatarPop .55s cubic-bezier(.22,1,.36,1) .1s both;
+}
+
+@keyframes avatarPop {
+
+  from {
+
+    opacity: 0;
+
+    transform: scale(.7);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+}
+
+.about-eyebrow {
+
+  margin: 0 0 4px;
+
+  font-family: var(--font-mono);
+
+  font-size: .72rem;
+
+  text-transform: uppercase;
+  letter-spacing: .18em;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .75;
+}
+
+.about-title {
+
+  margin: 0;
+
+  font-size: clamp(2.1rem, 8vw, 2.6rem);
+
+  color: var(--color-espresso);
+}
+
+/* ==========================================================
+   STORY BODY
+   ========================================================== */
+
+.about-body {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  padding-top: var(--space-md);
+}
+
+.about-body p {
+
+  margin: 0;
+
+  font-size: .98rem;
+  line-height: 1.65;
+
+  color: var(--color-espresso);
+}
+
+/* ==========================================================
+   PULL QUOTE — styled like a taped photo caption
+   ========================================================== */
+
+.about-quote-card {
+  position: relative;
+
+  align-self: center;
+
+  width: 88%;
+
+  margin: var(--space-xs) 0;
+
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+
+  text-align: center;
+
+  background: var(--color-surface);
+
+  border-radius: var(--radius-sm);
+
+  box-shadow: var(--shadow-photo-rest);
+
+  transform: rotate(-1.5deg);
+}
+
+.about-quote-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: -10px;
+  left: 50%;
+
+  transform: translateX(-50%) rotate(-3deg);
+
+  width: 46px;
+  height: 18px;
+
+  background: rgba(255, 247, 228, .82);
+
+  border: 1px solid rgba(43, 27, 18, .12);
+  border-radius: 2px;
+}
+
+.about-quote-mark {
+
+  display: block;
+
+  margin-bottom: -14px;
+
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+
+  color: var(--color-amber-deep);
+
+  opacity: .55;
+}
+
+.about-quote-text {
+
+  margin: 0;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem;
+  line-height: 1.3;
+
+  color: var(--color-espresso);
+}
+
+/* ==========================================================
+   SIGNATURE
+   ========================================================== */
+
+.about-signature {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  margin-top: var(--space-lg);
+}
+
+.about-signature-name {
+
+  margin: 0;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+
+  color: var(--color-rust-deep);
+}
+
+.about-signature-role {
+
+  margin: 2px 0 0;
+
+  font-family: var(--font-mono);
+  font-size: .68rem;
+
+  text-transform: uppercase;
+  letter-spacing: .1em;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .75;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.about-footer {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+
+  margin-top: var(--space-xl);
+
+  padding-top: var(--space-md);
+
+  border-top: 1px solid rgba(115, 73, 48, .15);
+}
+
+.about-footer-note {
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin: 0;
+
+  font-family: var(--font-mono);
+  font-size: .72rem;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .8;
+}
+
+.about-footer-note svg {
+
+  color: var(--color-rust);
+
+  fill: var(--color-rust);
+}
+
+.about-footer-link {
+
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  padding: 4px 2px;
+
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-weight: 600;
+
+  color: var(--color-rust-deep);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: opacity .15s ease;
+}
+
+.about-footer-link:hover {
+
+  opacity: .7;
+}
+
+.about-footer-link:focus-visible {
+
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+
+  border-radius: 4px;
+}
+
+/* ==========================================================
+   TABLET & DESKTOP
+   From here up, About stops stretching edge-to-edge and becomes
+   a centered, elevated card floating on the grain backdrop —
+   the same "card on a textured surface" language the Hub screen
+   already uses — so the page reads as intentionally designed on
+   iPad, tablet, laptop, and desktop, not just scaled-up mobile.
+   ========================================================== */
+
+@media (min-width: 640px) {
+
+  .about-screen {
+
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(20px, 4vw, 48px);
+  }
+
+  .about-card {
+
+    flex: none;
+
+    width: 100%;
+    max-width: 560px;
+
+    height: 100%;
+    max-height: 760px;
+
+    position: relative;
+
+    background: var(--color-surface);
+
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: var(--radius-lg);
+
+    box-shadow:
+      0 25px 60px rgba(43, 27, 18, .18),
+      0 8px 20px rgba(43, 27, 18, .10);
+
+    overflow: hidden;
+  }
+
+  /* soft top highlight, echoing the Hub card's glass edge */
+  .about-card::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, .3),
+        transparent 30%
+      );
+  }
+
+  .about-quote-card {
+
+    width: 78%;
+  }
+
+}
+
+@media (min-width: 1024px) {
+
+  .about-card {
+
+    max-width: 620px;
+  }
+
+  .about-title {
+
+    font-size: 2.6rem;
+  }
+
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-screen,
+  .about-avatar {
+
+    animation: none !important;
+  }
+
+}

@@ -1,0 +1,407 @@
+/* ==========================================================
+   TERMS & CONDITIONS SCREEN
+   Full-viewport informational screen, same tier as Hub/Landing.
+========================================================== */
+
+.terms-screen {
+  position: relative;
+
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-cream);
+
+  animation: termsFadeIn .45s ease-out;
+}
+
+.terms-grain {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: .35;
+
+  background-image: var(--texture-grain);
+
+  mix-blend-mode: multiply;
+
+  z-index: 0;
+}
+
+@keyframes termsFadeIn {
+
+  from {
+
+    opacity: 0;
+  }
+
+  to {
+
+    opacity: 1;
+  }
+
+}
+
+/* ==========================================================
+   CARD WRAPPER
+   Fills the screen edge-to-edge on phones; becomes a bounded,
+   elevated card at the tablet/desktop breakpoint further down.
+   ========================================================== */
+
+.terms-card {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  width: 100%;
+}
+
+/* ==========================================================
+   SCROLL REGION
+   ========================================================== */
+
+.terms-scroll {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+
+  padding:
+    0
+    var(--space-lg)
+    calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.terms-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  padding: var(--space-lg) 0 var(--space-sm);
+}
+
+.terms-icon {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: var(--space-sm);
+
+  border-radius: 50%;
+
+  color: var(--color-rust-deep);
+
+  background: var(--color-surface-alt);
+
+  box-shadow: 0 6px 16px rgba(43, 27, 18, .15);
+}
+
+.terms-title {
+
+  margin: 0;
+
+  font-size: clamp(1.5rem, 6vw, 1.85rem);
+
+  color: var(--color-espresso);
+}
+
+.terms-updated {
+
+  margin: 6px 0 0;
+
+  font-family: var(--font-mono);
+  font-size: .7rem;
+
+  text-transform: uppercase;
+  letter-spacing: .1em;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .7;
+}
+
+/* ==========================================================
+   INTRO
+   ========================================================== */
+
+.terms-intro {
+
+  margin: var(--space-md) 0 0;
+
+  padding: var(--space-md);
+
+  font-size: .92rem;
+  line-height: 1.6;
+
+  color: var(--color-espresso);
+
+  background: rgba(255, 255, 255, .55);
+
+  border: 1px solid rgba(115, 73, 48, .15);
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================
+   NUMBERED SECTIONS
+   ========================================================== */
+
+.terms-sections {
+
+  list-style: none;
+
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.terms-section {
+
+  padding: var(--space-md) 0;
+
+  border-top: 1px solid rgba(115, 73, 48, .15);
+}
+
+.terms-section:last-child {
+
+  padding-bottom: 0;
+}
+
+.terms-section-heading {
+
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+
+  margin: 0 0 8px;
+
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+
+  color: var(--color-espresso);
+}
+
+.terms-section-number {
+
+  flex-shrink: 0;
+
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 400;
+
+  color: var(--color-rust);
+
+  opacity: .85;
+}
+
+.terms-section-body {
+
+  margin: 0;
+
+  padding-left: calc(1ch * 2 + var(--space-sm));
+
+  font-size: .92rem;
+  line-height: 1.65;
+
+  color: var(--color-espresso-soft);
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.terms-footer {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+
+  margin-top: var(--space-xl);
+
+  padding-top: var(--space-md);
+
+  border-top: 1px solid rgba(115, 73, 48, .15);
+
+  text-align: center;
+}
+
+.terms-footer-note {
+
+  margin: 0;
+
+  font-family: var(--font-mono);
+  font-size: .72rem;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .8;
+}
+
+.terms-footer-link {
+
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  padding: 4px 2px;
+
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-weight: 600;
+
+  color: var(--color-rust-deep);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: opacity .15s ease;
+}
+
+.terms-footer-link:hover {
+
+  opacity: .7;
+}
+
+.terms-footer-link:focus-visible {
+
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+
+  border-radius: 4px;
+}
+
+/* ==========================================================
+   TABLET & DESKTOP
+   Same treatment as the About screen: from here up, Terms
+   becomes a centered, elevated card floating on the grain
+   backdrop instead of stretching edge-to-edge.
+   ========================================================== */
+
+@media (min-width: 640px) {
+
+  .terms-screen {
+
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(20px, 4vw, 48px);
+  }
+
+  .terms-card {
+
+    flex: none;
+
+    width: 100%;
+    max-width: 560px;
+
+    height: 100%;
+    max-height: 800px;
+
+    position: relative;
+
+    background: var(--color-surface);
+
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: var(--radius-lg);
+
+    box-shadow:
+      0 25px 60px rgba(43, 27, 18, .18),
+      0 8px 20px rgba(43, 27, 18, .10);
+
+    overflow: hidden;
+  }
+
+  .terms-card::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, .3),
+        transparent 30%
+      );
+  }
+
+}
+
+@media (min-width: 1024px) {
+
+  .terms-card {
+
+    max-width: 620px;
+  }
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+  .terms-section-body {
+
+    padding-left: 0;
+  }
+
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .terms-screen {
+
+    animation: none !important;
+  }
+
+}

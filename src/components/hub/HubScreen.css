@@ -483,6 +483,78 @@ button.hub-strip{
 }
 
 /* ==========================================================
+   FOOTER LINKS — About / Terms & Conditions
+   ========================================================== */
+
+.hub-footer-links {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 2px;
+
+  animation: fadeUp .55s ease .68s both;
+}
+
+.hub-footer-link {
+
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  padding: 2px;
+
+  font-family: var(--font-mono);
+  font-size: .68rem;
+
+  text-transform: uppercase;
+  letter-spacing: .08em;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .6;
+
+  transition:
+    opacity .15s ease,
+    color .15s ease;
+}
+
+.hub-footer-link:hover {
+
+  opacity: 1;
+
+  color: var(--color-rust-deep);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hub-footer-link:focus-visible {
+
+  outline: none;
+
+  opacity: 1;
+
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,.8),
+    0 0 0 4px rgba(165,109,69,.4);
+
+  border-radius: 3px;
+}
+
+.hub-footer-divider {
+
+  font-size: .6rem;
+
+  color: var(--color-espresso-soft);
+
+  opacity: .4;
+}
+
+/* ==========================================================
    BUTTON
    ========================================================== */
 

@@ -10,7 +10,7 @@ import './HubScreen.css';
  * Main navigation screen shown after the landing page.
  */
 
-function HubScreen({ onSelectCamera, onSelectGallery }) {
+function HubScreen({ onSelectCamera, onSelectGallery, onSelectAbout, onSelectTerms }) {
   // items is already newest-first by default sort order, so the first
   // two are exactly the two most recent saves.
   const { items, allCount } = useGallery();
@@ -93,6 +93,24 @@ function HubScreen({ onSelectCamera, onSelectGallery }) {
             </p>
           )}
 
+        </div>
+
+        <div className="hub-footer-links">
+          <button
+            className="hub-footer-link"
+            onClick={onSelectAbout}
+          >
+            About
+          </button>
+
+          <span className="hub-footer-divider" aria-hidden="true">•</span>
+
+          <button
+            className="hub-footer-link"
+            onClick={onSelectTerms}
+          >
+            Terms &amp; Conditions
+          </button>
         </div>
 
       </div>
