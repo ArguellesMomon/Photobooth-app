@@ -14,12 +14,10 @@
 
 .screen-flash-active {
   opacity: 1;
-  transition: opacity 0.18s ease-in;
-}
-
-.screen-flash-active {
-  opacity: 1;
-  transition: opacity 0.12s ease-in;
+  /* A less instant ramp than before — a smoother brightness increase
+     gives the camera's auto-exposure a cleaner signal to track, rather
+     than reacting to a near-instant jump to full white. */
+  transition: opacity 0.25s ease-in;
 }
 
 @media (prefers-reduced-motion: reduce) {

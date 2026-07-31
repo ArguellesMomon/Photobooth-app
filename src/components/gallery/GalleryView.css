@@ -139,6 +139,7 @@
    stay uncluttered (multi-select covers the batch case). */
 .gallery-preview-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
@@ -148,7 +149,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: var(--space-sm) var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: 0.85rem;

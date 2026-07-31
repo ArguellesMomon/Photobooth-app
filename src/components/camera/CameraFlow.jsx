@@ -4,6 +4,7 @@ import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import { useGallery } from '../../hooks/useGallery';
 import { composeRawShots, imageToCanvas, RATIOS } from '../../utils/canvasHelpers';
 import { hasGrantedCameraPermission } from '../../utils/cameraPermissionStorage';
+import { isSoundEnabled, setSoundEnabled } from '../../utils/soundPreference';
 import CameraOptionsStep1 from './CameraOptionsStep1';
 import CameraOptionsStep2 from './CameraOptionsStep2';
 import CameraOptionsStep3 from './CameraOptionsStep3';
@@ -38,6 +39,7 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
     requestCamera,
     toggleFacingMode,
     setTorch,
+    triggerFocus,
   } = useCamera();
   const { addStrip, discardStrip } = useGallery();
 
@@ -48,6 +50,7 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
   const [ratio, setRatio] = useState('square');
   const [composedRaw, setComposedRaw] = useState(null);
   const [isFlashOn, setIsFlashOn] = useState(false);
+  const [isSoundOn, setIsSoundOn] = useState(isSoundEnabled);
 
   const videoRef = useRef(null);
   const stripShotCount = RATIOS[ratio]?.shotCount || 3;
@@ -192,15 +195,25 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
         ) : (
           <>
             <div className="camera-flow-preview">
-              <CameraView stream={stream} isMirrored={isMirrored} videoRef={videoRef} />
-              <ScreenFlash active={captureFlow.screenFlashActive} />
-              <CaptureFlash active={captureFlow.justCaptured} />
-              <TimerCountdown value={captureFlow.countdownValue} />
-              {captureMode === 'strip' && (
-                <span className="camera-flow-shot-count">
-                  Shot {captureFlow.currentShotNumber} of {captureFlow.totalShots}
-                </span>
-              )}
+              <div
+                className="camera-viewfinder-box"
+                style={{ aspectRatio: `${RATIOS[ratio].width} / ${RATIOS[ratio].height}` }}
+              >
+                <CameraView
+                  stream={stream}
+                  isMirrored={isMirrored}
+                  videoRef={videoRef}
+                  onFocusAt={triggerFocus}
+                />
+                <ScreenFlash active={captureFlow.screenFlashActive} />
+                <CaptureFlash active={captureFlow.justCaptured} />
+                <TimerCountdown value={captureFlow.countdownValue} />
+                {captureMode === 'strip' && (
+                  <span className="camera-flow-shot-count">
+                    Shot {captureFlow.currentShotNumber} of {captureFlow.totalShots}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="camera-flow-shutter-row">
@@ -217,6 +230,14 @@ function CameraFlow({ onBackToHub, onViewGallery }) {
               onBackToOptions={handleBackToOptions}
               isFlashOn={isFlashOn}
               onToggleFlash={() => setIsFlashOn((prev) => !prev)}
+              isSoundOn={isSoundOn}
+              onToggleSound={() => {
+                setIsSoundOn((prev) => {
+                  const next = !prev;
+                  setSoundEnabled(next);
+                  return next;
+                });
+              }}
             />
           </>
         )}

@@ -1,4 +1,4 @@
-import { ArrowLeft, SwitchCamera, FlipHorizontal, Zap, ZapOff } from 'lucide-react';
+import { ArrowLeft, SwitchCamera, FlipHorizontal, Zap, ZapOff, Volume2, VolumeX } from 'lucide-react';
 import './CameraControls.css';
 
 /**
@@ -6,7 +6,7 @@ import './CameraControls.css';
  * Bottom-sheet control bar for the live camera view. Timer, mode, and
  * ratio are all decided upfront on the Options screen now — this bar
  * holds the things worth adjusting in the moment: mirror, front/back
- * camera, and flash.
+ * camera, flash, and the shutter/countdown sound+haptics toggle.
  */
 function CameraControls({
   isMirrored,
@@ -15,6 +15,8 @@ function CameraControls({
   onBackToOptions,
   isFlashOn,
   onToggleFlash,
+  isSoundOn,
+  onToggleSound,
 }) {
   return (
     <div className="camera-controls film-edge">
@@ -46,6 +48,16 @@ function CameraControls({
       >
         {isFlashOn ? <Zap size={20} strokeWidth={2} /> : <ZapOff size={20} strokeWidth={2} />}
         <span className="control-label">Flash</span>
+      </button>
+
+      <button
+        className={`control-button ${isSoundOn ? 'active' : ''}`}
+        onClick={onToggleSound}
+        aria-label="Toggle shutter sound and vibration"
+        aria-pressed={isSoundOn}
+      >
+        {isSoundOn ? <Volume2 size={20} strokeWidth={2} /> : <VolumeX size={20} strokeWidth={2} />}
+        <span className="control-label">Sound</span>
       </button>
     </div>
   );

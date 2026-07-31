@@ -23,12 +23,22 @@
 
 .app-header {
   padding: var(--space-md) var(--space-md) var(--space-sm);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   flex-shrink: 0;
 
   /* Keep header above the background */
   position: relative;
   z-index: 2;
+}
+
+.app-header-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(43, 27, 18, 0.25));
 }
 
 .app-header h1 {

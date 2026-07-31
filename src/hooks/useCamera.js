@@ -102,6 +102,30 @@ export function useCamera() {
     }
   }, []);
 
+  // Re-focuses the camera at a specific point (0-1 normalized, relative
+  // to the video frame) — used when the person taps the live preview to
+  // focus on a subject, the same gesture as a phone's native camera
+  // app. Only takes effect on devices/browsers that expose
+  // pointsOfInterest (mainly Android Chrome); silently does nothing
+  // elsewhere, since the tap's visual focus-ring in CameraView still
+  // gives feedback either way.
+  const triggerFocus = useCallback(async (point) => {
+    const videoTrack = streamRef.current?.getVideoTracks()[0];
+    if (!videoTrack) return;
+    const capabilities = videoTrack.getCapabilities?.() || {};
+    if (!capabilities.pointsOfInterest) return;
+
+    try {
+      const constraints = { advanced: [{ pointsOfInterest: [{ x: point.x, y: point.y }] }] };
+      if (capabilities.focusMode?.includes?.('single-shot')) {
+        constraints.advanced[0].focusMode = 'single-shot';
+      }
+      await videoTrack.applyConstraints(constraints);
+    } catch {
+      // Best-effort only — not every device honors a refocus request.
+    }
+  }, []);
+
   const toggleFacingMode = useCallback(() => {
     const nextMode = facingMode === 'user' ? 'environment' : 'user';
     requestCamera(nextMode);
@@ -128,5 +152,6 @@ export function useCamera() {
     stopCamera,
     toggleFacingMode,
     setTorch,
+    triggerFocus,
   };
 }

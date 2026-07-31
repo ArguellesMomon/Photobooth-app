@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ListChecks, X, AlertTriangle, Pin, PinOff, Trash2 } from 'lucide-react';
+import { ArrowLeft, ListChecks, X, AlertTriangle, Pin, PinOff, Trash2, Download, Share } from 'lucide-react';
 import { useGallery } from '../../hooks/useGallery';
 import { useToast } from '../../hooks/useToast';
 import GalleryGrid from './GalleryGrid';
@@ -43,6 +43,28 @@ function GalleryView({ onBack, onTakePhoto }) {
     // Keep the modal's own pinned-state in sync immediately, rather
     // than waiting for the next gallery reload to flip the icon.
     setOpenedItem((prev) => (prev ? { ...prev, pinned: !prev.pinned } : prev));
+  };
+
+  const canShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+
+  const handleDownloadFromModal = () => {
+    const url = URL.createObjectURL(openedItem.image);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `photobooth-${openedItem.id}.jpg`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShareFromModal = async () => {
+    try {
+      const file = new File([openedItem.image], `photobooth-${openedItem.id}.jpg`, { type: 'image/jpeg' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'My Photobooth Strip' });
+      }
+    } catch {
+      // User cancelled the share sheet — nothing to do
+    }
   };
 
   const handleDeleteFromModal = () => {
@@ -151,6 +173,16 @@ function GalleryView({ onBack, onTakePhoto }) {
               {openedItem.pinned ? <PinOff size={16} strokeWidth={2.25} /> : <Pin size={16} strokeWidth={2.25} />}
               {openedItem.pinned ? 'Unpin' : 'Pin'}
             </button>
+            <button onClick={handleDownloadFromModal}>
+              <Download size={16} strokeWidth={2.25} />
+              Download
+            </button>
+            {canShare && (
+              <button onClick={handleShareFromModal}>
+                <Share size={16} strokeWidth={2.25} />
+                Share
+              </button>
+            )}
             <button className="gallery-preview-delete" onClick={handleDeleteFromModal}>
               <Trash2 size={16} strokeWidth={2.25} />
               Delete

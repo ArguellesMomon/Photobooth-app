@@ -4,9 +4,17 @@ import { playShutterSound, playCountdownBeep, vibrate } from '../utils/sound';
 
 const DEFAULT_STRIP_SHOT_COUNT = 3;
 const FLASH_DURATION_MS = 500; // shutter-blade click, plays on every capture
-const SCREEN_FLASH_LEAD_MS = 250; // front camera: white overlay ramps up before the frame is grabbed
+
+// A camera's auto-exposure needs real time to react to a sudden change
+// in scene brightness — a phone's actual flash/torch has this same
+// delay baked into how "taking a flash photo" feels. Capturing too
+// soon after the light turns on grabs a frame from mid-adjustment,
+// which is what produces a blown-out, washed-out shot instead of a
+// properly-exposed one. These lead times are deliberately generous
+// rather than snappy for that reason.
+const SCREEN_FLASH_LEAD_MS = 600; // front camera: white overlay ramps up before the frame is grabbed
 const SCREEN_FLASH_HOLD_MS = 350; // front camera: white overlay stays lit after capture, then fades
-const TORCH_LEAD_MS = 300; // back camera: give the physical LED a moment to fully light up
+const TORCH_LEAD_MS = 550; // back camera: give the physical LED + auto-exposure a moment to settle
 const TORCH_HOLD_MS = 400; // back camera: keep torch on after capture, like a real flash pulse
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

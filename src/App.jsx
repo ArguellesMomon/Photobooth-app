@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import logo from './assets/logoA.png';
 import LandingScreen from './components/landing/LandingScreen';
 import HubScreen from './components/hub/HubScreen';
 import CameraFlow from './components/camera/CameraFlow';
@@ -44,6 +45,7 @@ function App() {
       <div className="app-stage">
 
         <header className="app-header">
+          <img src={logo} alt="" className="app-header-logo" />
           <h1>Momento</h1>
         </header>
 

@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(43, 27, 18, 0.35);
+  pointer-events: none;
   z-index: 4;
 }
 
